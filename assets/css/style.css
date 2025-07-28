@@ -78,7 +78,7 @@ button {
   font: inherit;
   background: none;
   border: none;
-  text-align: left;
+  text-align: justify;
   cursor: pointer;
 }
 
@@ -488,7 +488,7 @@ ion-icon { pointer-events: none; }
 
 .service-icon-box { margin-bottom: 10px; }
 .service-icon-box img { margin: auto; }
-.service-content-box { text-align: center; }
+.service-content-box { text-align: justify; }
 .service-item-title { margin-bottom: 7px; }
 
 .service-item-text {
@@ -590,6 +590,22 @@ ion-icon { pointer-events: none; }
   border-radius: inherit;
 }
 
+.timeline-item[data-status="completed"]::after {
+  background: hsl(120, 100%, 40%);
+}
+
+.timeline-item[data-status="ongoing"]::after {
+  background: var(--blue-gold-gradient);
+}
+
+@media (min-width: 580px) {
+  .timeline-item::after {
+    height: 8px;
+    width: 8px;
+    left: -43px;
+  }
+}
+
 /*-----------------------------------*\
   #CERTIFICATION
 \*-----------------------------------*/
@@ -664,14 +680,11 @@ ion-icon { pointer-events: none; }
   justify-content: center;
   align-items: center;
   cursor: pointer;
-  opacity: 0;
+  opacity: 0.5;
   transition: opacity 0.2s ease;
   z-index: 2;
-  background: hsla(0, 0%, 0%, 0.7);
+  background: hsla(0, 0%, 0%, 0.3);
 }
-
-.certificate-item:hover .certificate-hover { opacity: 1; }
-.certificate-item:hover img { transform: scale(1.05); }
 
 .certificate-content { padding: 15px; }
 .certificate-content .h3 {
@@ -788,6 +801,15 @@ ion-icon { pointer-events: none; }
   font-size: 18px;
 }
 
+.certificate-hover {
+  cursor: pointer;
+}
+
+.certificate-hover:hover {
+  opacity: 0.8;
+  background: hsla(0, 0%, 0%, 0.5);
+}
+
 /*-----------------------------------*\
   #RESPONSIVE
 \*-----------------------------------*/
@@ -881,7 +903,7 @@ ion-icon { pointer-events: none; }
     margin-top: 5px;
   }
 
-  .service-content-box { text-align: left; }
+  .service-content-box { text-align: justify; }
   .content-card { padding: 30px; padding-top: 25px; }
 
   .timeline-list { margin-left: 65px; }
@@ -992,7 +1014,7 @@ ion-icon { pointer-events: none; }
 
   .info-content .name {
     white-space: nowrap;
-    text-align: center;
+    text-align: justify;
   }
 
   .info-content .title { margin: auto; }

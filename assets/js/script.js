@@ -32,11 +32,13 @@ document.addEventListener('DOMContentLoaded', function() {
       }
       preview.classList.add('active');
       overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
     };
 
     const hidePreview = () => {
       preview.classList.remove('active');
       overlay.classList.remove('active');
+      document.body.style.overflow = '';
       currentPreview = null;
     };
 
@@ -44,33 +46,42 @@ document.addEventListener('DOMContentLoaded', function() {
     overlay.addEventListener('click', hidePreview);
     preview.querySelector('.preview-close-btn').addEventListener('click', hidePreview);
 
-    // Setup certificate items
+    // Setup certificate items - only show preview when clicking eye icon
     document.querySelectorAll('.certificate-item').forEach(item => {
       const imgSrc = item.querySelector('img').src;
       const eyeIcon = item.querySelector('.certificate-hover');
       const viewBtn = item.querySelector('.cert-link:not(.disabled)');
 
+      // Show preview when clicking on the eye icon
       eyeIcon.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
         showPreview(imgSrc);
       });
 
-      eyeIcon.addEventListener('mouseenter', () => showPreview(imgSrc));
-
+      // Handle view button click
       if (viewBtn) {
         viewBtn.addEventListener('click', (e) => {
           e.preventDefault();
-          e.stopImmediatePropagation();
+          e.stopPropagation();
           window.open(imgSrc, '_blank', 'noopener noreferrer');
         });
       }
 
+      // Prevent default behavior for other clicks on the item
       item.addEventListener('click', (e) => {
         if (!e.target.closest('.certificate-hover') && !e.target.closest('.cert-link')) {
           e.preventDefault();
+          e.stopPropagation();
         }
-      }, true);
+      });
+    });
+
+    // Close preview when pressing Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        hidePreview();
+      }
     });
   };
 
