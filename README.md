@@ -1,1 +1,1 @@
-# jagan-portfolio
+# jagan-profile
