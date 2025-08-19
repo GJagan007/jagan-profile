@@ -138,4 +138,27 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Initialize systems
   initCertificatePreview();
+
+    // Visitor counter functionality
+  const initVisitorCounter = () => {
+    const counterElement = document.getElementById('visitorCount');
+    if (!counterElement) return;
+    
+    // Check if we've already counted this visitor
+    if (!localStorage.getItem('hasVisited')) {
+      // This is a new visitor
+      let currentCount = localStorage.getItem('visitorCount') || 0;
+      currentCount = parseInt(currentCount) + 1;
+      localStorage.setItem('visitorCount', currentCount);
+      localStorage.setItem('hasVisited', 'true');
+      counterElement.textContent = currentCount.toLocaleString();
+    } else {
+      // Returning visitor - just display the count
+      const currentCount = localStorage.getItem('visitorCount') || 0;
+      counterElement.textContent = parseInt(currentCount).toLocaleString();
+    }
+  };
+
+  // Initialize the visitor counter
+  initVisitorCounter();
 });

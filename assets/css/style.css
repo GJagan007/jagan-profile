@@ -1047,3 +1047,45 @@ ion-icon { pointer-events: none; }
     max-width: 320px;
   }
 }
+
+/*-----------------------------------*\
+  #VISITOR COUNTER
+\*-----------------------------------*/
+.visitor-counter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--border-gradient-onyx);
+  border-radius: 12px;
+  box-shadow: var(--shadow-1);
+  z-index: 1;
+}
+
+.visitor-counter::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--bg-gradient-jet);
+  border-radius: inherit;
+  z-index: -1;
+}
+
+.counter-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.counter-title {
+  color: var(--light-gray-70);
+  font-size: 12px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.counter-value {
+  color: var(--white-2);
+  font-size: 18px;
+  font-weight: var(--fw-600);
+}
