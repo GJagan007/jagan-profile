@@ -136,29 +136,39 @@ document.addEventListener('DOMContentLoaded', function() {
   const yearElement = document.querySelector('[data-current-year]');
   if (yearElement) yearElement.textContent = new Date().getFullYear();
 
-  // Initialize systems
-  initCertificatePreview();
-
-    // Visitor counter functionality
+  // Enhanced visitor counter functionality
   const initVisitorCounter = () => {
     const counterElement = document.getElementById('visitorCount');
     if (!counterElement) return;
     
-    // Check if we've already counted this visitor
-    if (!localStorage.getItem('hasVisited')) {
-      // This is a new visitor
-      let currentCount = localStorage.getItem('visitorCount') || 0;
-      currentCount = parseInt(currentCount) + 1;
-      localStorage.setItem('visitorCount', currentCount);
-      localStorage.setItem('hasVisited', 'true');
+    // Check both localStorage and sessionStorage to avoid multiple counts
+    const hasVisitedThisSession = sessionStorage.getItem('hasVisitedSession');
+    const hasVisitedEver = localStorage.getItem('hasVisited');
+    
+    if (!hasVisitedThisSession) {
+      // New visit in this session
+      let currentCount = parseInt(localStorage.getItem('visitorCount')) || 0;
+      
+      if (!hasVisitedEver) {
+        // First time ever visiting - increment count
+        currentCount = currentCount + 1;
+        localStorage.setItem('visitorCount', currentCount.toString());
+        localStorage.setItem('hasVisited', 'true');
+      }
+      
+      // Mark this session as visited
+      sessionStorage.setItem('hasVisitedSession', 'true');
+      
+      // Update display
       counterElement.textContent = currentCount.toLocaleString();
     } else {
-      // Returning visitor - just display the count
-      const currentCount = localStorage.getItem('visitorCount') || 0;
-      counterElement.textContent = parseInt(currentCount).toLocaleString();
+      // Already visited in this session - just show count
+      const currentCount = parseInt(localStorage.getItem('visitorCount')) || 0;
+      counterElement.textContent = currentCount.toLocaleString();
     }
   };
 
-  // Initialize the visitor counter
+  // Initialize systems
+  initCertificatePreview();
   initVisitorCounter();
 });
