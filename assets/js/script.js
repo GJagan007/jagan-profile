@@ -23,7 +23,6 @@ document.addEventListener('DOMContentLoaded', function() {
     document.body.appendChild(preview);
 
     let currentPreview = null;
-
     // Show/hide preview functions
     const showPreview = (imgSrc) => {
       if (currentPreview !== imgSrc) {
@@ -136,39 +135,6 @@ document.addEventListener('DOMContentLoaded', function() {
   const yearElement = document.querySelector('[data-current-year]');
   if (yearElement) yearElement.textContent = new Date().getFullYear();
 
-  // Enhanced visitor counter functionality
-  const initVisitorCounter = () => {
-    const counterElement = document.getElementById('visitorCount');
-    if (!counterElement) return;
-    
-    // Check both localStorage and sessionStorage to avoid multiple counts
-    const hasVisitedThisSession = sessionStorage.getItem('hasVisitedSession');
-    const hasVisitedEver = localStorage.getItem('hasVisited');
-    
-    if (!hasVisitedThisSession) {
-      // New visit in this session
-      let currentCount = parseInt(localStorage.getItem('visitorCount')) || 0;
-      
-      if (!hasVisitedEver) {
-        // First time ever visiting - increment count
-        currentCount = currentCount + 1;
-        localStorage.setItem('visitorCount', currentCount.toString());
-        localStorage.setItem('hasVisited', 'true');
-      }
-      
-      // Mark this session as visited
-      sessionStorage.setItem('hasVisitedSession', 'true');
-      
-      // Update display
-      counterElement.textContent = currentCount.toLocaleString();
-    } else {
-      // Already visited in this session - just show count
-      const currentCount = parseInt(localStorage.getItem('visitorCount')) || 0;
-      counterElement.textContent = currentCount.toLocaleString();
-    }
-  };
-
   // Initialize systems
   initCertificatePreview();
-  initVisitorCounter();
 });
