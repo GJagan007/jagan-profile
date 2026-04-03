@@ -54,12 +54,12 @@
         <div class="separator"></div>
         <ul class="social-list">
           <li class="social-item" title="https://linkedin.com/in/gjagan007/">
-            <a href="https://linkedin.com/in/gjagan007/" class="social-link" target="_blank">
+            <a href="https://linkedin.com/in/gjagan007/" class="social-link" target="_blank" rel="noopener noreferrer">
               <ion-icon name="logo-linkedin"></ion-icon>
             </a>
           </li>
           <li class="social-item" title="https://github.com/gjagan007">
-            <a href="https://github.com/gjagan007" class="social-link" target="_blank">
+            <a href="https://github.com/gjagan007" class="social-link" target="_blank" rel="noopener noreferrer">
                <ion-icon name="logo-github"></ion-icon>
             </a>
           </li>
@@ -72,7 +72,7 @@
       <nav class="navbar">
         <ul class="navbar-list">
           <li class="navbar-item">
-            <button class="navbar-link active" data-nav-link aria-current="page">About</button>
+            <button class="navbar-link active" data-nav-link>About</button>
           </li>
           <li class="navbar-item">
             <button class="navbar-link" data-nav-link>Profile</button>
@@ -105,7 +105,7 @@
           <ul class="service-list">
             <li class="service-item">
               <div class="service-icon-box">
-                <img src="./assets/images/icon-programming.svg" alt="Programming Languages icon" loading="lazy"width="40">
+                <img src="./assets/images/icon-programming.svg" alt="Programming Languages icon" loading="lazy" width="40">
               </div>
               <div class="service-content-box">
                 <h4 class="h4 service-item-title">Programming Languages</h4>
@@ -238,121 +238,113 @@
         </header>
 
         <div class="certification-tabs" data-animate>
-          <button class="tab-btn active" data-tab-btn="professional" aria-label="Professional Certificates">Professional</button>
-          <button class="tab-btn" data-tab-btn="hackathons" aria-label="Hackathons Certificates">Hackathons</button>
+          <button class="tab-btn active" data-tab-btn="professional">Professional</button>
+          <button class="tab-btn" data-tab-btn="hackathons">Hackathons</button>
         </div>
 
         <!-- Professional Certificates -->
-        <div class="tab-content active" data-tab-content="professional" data-animate>
-          <div class="certificate-grid">
-            <div class="certificate-item" data-animate>
-              <figure class="certificate-img">
-                <img src="./assets/images/MATLAB Curve Fitting Onramp.jpg" alt="MATLAB Curve Fitting Onramp" loading="lazy" width="280" height="200">
-                <div class="certificate-hover">
-                  <ion-icon name="eye-outline"></ion-icon>
+        <div class="tab-content active" data-tab-content="professional">
+          <div class="cert-section">
+            <h3 class="h3 cert-section-title">Recent Certificates</h3>
+            <div class="certificate-grid recent-grid">
+              <div class="certificate-item" data-animate>
+                <figure class="certificate-img">
+                  <img src="./assets/images/MATLAB Curve Fitting Onramp.jpg" alt="MATLAB Curve Fitting Onramp" loading="lazy" width="280" height="200">
+                  <div class="certificate-hover">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+                </figure>
+                <div class="certificate-content">
+                  <h3 class="h3">MATLAB Curve Fitting Onramp</h3>
+                  <p class="cert-meta">MATLAB | 27 March, 2026</p>
+                  <a href="#" class="cert-link">View Certificate</a>
                 </div>
-              </figure>
-              <div class="certificate-content">
-                <h3 class="h3">MATLAB Curve Fitting Onramp</h3>
-                <p class="cert-meta">MATLAB | 27 March, 2026</p>
-                <a href="./assets/images/MATLAB Curve Fitting Onramp.jpg" loading="lazy" class="cert-link">View Certificate</a>
+              </div>
+              <div class="certificate-item" data-animate>
+                <figure class="certificate-img">
+                  <img src="./assets/images/IBM Getting Started with AI.jpg" alt="IBM Getting Started with AI" loading="lazy" width="280" height="200">
+                  <div class="certificate-hover">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+                </figure>
+                <div class="certificate-content">
+                  <h3 class="h3">IBM Getting Started with AI</h3>
+                  <p class="cert-meta">IBM | 25 March, 2026</p>
+                  <a href="#" class="cert-link">View Certificate</a>
+                </div>
+              </div>
+              <div class="certificate-item" data-animate>
+                <figure class="certificate-img">
+                  <img src="./assets/images/MATLAB Onramp.jpg" alt="MATLAB Onramp" loading="lazy" width="280" height="200">
+                  <div class="certificate-hover">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+                </figure>
+                <div class="certificate-content">
+                  <h3 class="h3">MATLAB Onramp</h3>
+                  <p class="cert-meta">MATLAB | 14 October, 2025</p>
+                  <a href="#" class="cert-link">View Certificate</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-section archived-section">
+            <button class="archive-toggle-btn" data-archive-toggle>
+              <span class="toggle-icon">
+                <ion-icon name="chevron-down-outline"></ion-icon>
+              </span>
+              <span class="toggle-text">Archived Certificates</span>
+              <span class="archive-count">(3 certificates)</span>
+            </button>
+            <div class="archived-content" data-archive-content>
+              <div class="certificate-grid archived-grid">
+                <div class="certificate-item" data-animate>
+                  <figure class="certificate-img">
+                    <img src="./assets/images/MongoDB Basic for Students.jpg" alt="MongoDB Basic for Students" loading="lazy" width="280" height="200">
+                    <div class="certificate-hover">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </div>
+                  </figure>
+                  <div class="certificate-content">
+                    <h3 class="h3">MongoDB Basic for Students</h3>
+                    <p class="cert-meta">MongoDB | 14 August, 2025</p>
+                    <a href="#" class="cert-link">View Certificate</a>
+                  </div>
+                </div>
+                <div class="certificate-item" data-animate>
+                  <figure class="certificate-img">
+                    <img src="./assets/images/HTML5, CSS3, Javascript, Bootstrap & jQuery Masterclass.jpg" alt="HTML5, CSS3, Javascript, Bootstrap & jQuery Masterclass" loading="lazy" width="280" height="200">
+                    <div class="certificate-hover">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </div>
+                  </figure>
+                  <div class="certificate-content">
+                    <h3 class="h3">HTML5, CSS3, Javascript, Bootstrap & jQuery Masterclass</h3>
+                    <p class="cert-meta">Udemy | 31 July, 2025</p>
+                    <a href="#" class="cert-link">View Certificate</a>
+                  </div>
+                </div>
+                <div class="certificate-item" data-animate>
+                  <figure class="certificate-img">
+                    <img src="./assets/images/Python for Beginners.jpg" alt="Python for Beginners" loading="lazy" width="280" height="200">
+                    <div class="certificate-hover">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </div>
+                  </figure>
+                  <div class="certificate-content">
+                    <h3 class="h3">Python for Beginners</h3>
+                    <p class="cert-meta">Udemy | 30 June, 2025</p>
+                    <a href="#" class="cert-link">View Certificate</a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="tab-content active" data-tab-content="professional" data-animate>
-          <div class="certificate-grid">
-            <div class="certificate-item" data-animate>
-              <figure class="certificate-img">
-                <img src="./assets/images/IBM Getting Started with AI.jpg" alt="IBM Getting Started with AI" loading="lazy" width="280" height="200">
-                <div class="certificate-hover">
-                  <ion-icon name="eye-outline"></ion-icon>
-                </div>
-              </figure>
-              <div class="certificate-content">
-                <h3 class="h3">IBM Getting Started with AI</h3>
-                <p class="cert-meta">IBM | 25 March, 2026</p>
-                <a href="./assets/images/IBM Getting Started with AI.jpg" loading="lazy" class="cert-link">View Certificate</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="tab-content active" data-tab-content="professional" data-animate>
-          <div class="certificate-grid">
-            <div class="certificate-item" data-animate>
-              <figure class="certificate-img">
-                <img src="./assets/images/MATLAB Onramp.jpg" alt="MATLAB Onramp" loading="lazy" width="280" height="200">
-                <div class="certificate-hover">
-                  <ion-icon name="eye-outline"></ion-icon>
-                </div>
-              </figure>
-              <div class="certificate-content">
-                <h3 class="h3">MATLAB Onramp</h3>
-                <p class="cert-meta">MATLAB | 14 October, 2025</p>
-                <a href="./assets/images/MATLAB Onramp.jpg" loading="lazy" class="cert-link">View Certificate</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="tab-content active" data-tab-content="professional" data-animate>
-          <div class="certificate-grid">
-            <div class="certificate-item" data-animate>
-              <figure class="certificate-img">
-                <img src="./assets/images/MongoDB Basic for Students.jpg" alt="MongoDB Basic for Students" loading="lazy" width="280" height="200">
-                <div class="certificate-hover">
-                  <ion-icon name="eye-outline"></ion-icon>
-                </div>
-              </figure>
-              <div class="certificate-content">
-                <h3 class="h3">MongoDB Basic for Students</h3>
-                <p class="cert-meta">MongoDB | 14 August, 2025</p>
-                <a href="./assets/images/MongoDB Basic for Students.jpg" loading="lazy" class="cert-link">View Certificate</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="tab-content active" data-tab-content="professional" data-animate>
-          <div class="certificate-grid">
-            <div class="certificate-item" data-animate>
-              <figure class="certificate-img">
-                <img src="./assets/images/HTML5, CSS3, Javascript, Bootstrap & jQuery Masterclass.jpg" alt="HTML5, CSS3, Javascript, Bootstrap & jQuery Masterclass" loading="lazy" width="280" height="200">
-                <div class="certificate-hover">
-                  <ion-icon name="eye-outline"></ion-icon>
-                </div>
-              </figure>
-              <div class="certificate-content">
-                <h3 class="h3">HTML5, CSS3, Javascript, Bootstrap & jQuery Masterclass</h3>
-                <p class="cert-meta">Udemy | 31 July, 2025</p>
-                <a href="./assets/images/HTML5, CSS3, Javascript, Bootstrap & jQuery Masterclass.jpg" loading="lazy" class="cert-link">View Certificate</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="tab-content active" data-tab-content="professional" data-animate>
-          <div class="certificate-grid">
-            <div class="certificate-item" data-animate>
-              <figure class="certificate-img">
-                <img src="./assets/images/Python for Beginners.jpg" alt="Python for Beginners" loading="lazy" width="280" height="200">
-                <div class="certificate-hover">
-                  <ion-icon name="eye-outline"></ion-icon>
-                </div>
-              </figure>
-              <div class="certificate-content">
-                <h3 class="h3">Python for Beginners</h3>
-                <p class="cert-meta">Udemy | 30 June, 2025</p>
-                <a href="./assets/images/Python for Beginners.jpg" loading="lazy" class="cert-link">View Certificate</a>
-              </div>
-            </div>
-          </div>
-        </div>
-        
         <!-- Hackathons Certificates -->
-        <div class="tab-content" data-tab-content="hackathons" data-animate>
+        <div class="tab-content" data-tab-content="hackathons">
           <div class="certificate-grid">
             <div class="certificate-item" data-animate>
               <figure class="certificate-img">
@@ -364,13 +356,9 @@
               <div class="certificate-content">
                 <h3 class="h3">Datathon 2.0</h3>
                 <p class="cert-meta">SRMIST Kattankulathur | 17 March, 2026</p>
-                <a href="./assets/images/Datathon 2.0.jpeg" loading="lazy" class="cert-link">View Certificate</a>
+                <a href="#" class="cert-link">View Certificate</a>
               </div>
             </div>
-          </div>
-        </div>
-        <div class="tab-content" data-tab-content="hackathons" data-animate>
-          <div class="certificate-grid">
             <div class="certificate-item" data-animate>
               <figure class="certificate-img">
                 <img src="./assets/images/Noob Hackfest.png" alt="Noob Hackfest" loading="lazy" width="280" height="200">
@@ -381,7 +369,7 @@
               <div class="certificate-content">
                 <h3 class="h3">Noob Hackfest</h3>
                 <p class="cert-meta">SRMIST Tiruchirapalli | 7 February, 2026</p>
-                <a href="./assets/images/Noob Hackfest.png" loading="lazy" class="cert-link">View Certificate</a>
+                <a href="#" class="cert-link">View Certificate</a>
               </div>
             </div>
           </div>

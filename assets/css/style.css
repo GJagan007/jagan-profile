@@ -1,23 +1,18 @@
 /*-----------------------------------*\
   #style.css
 \*-----------------------------------*/
-/**
- * copyright 2022 @codewithsadee
- */
 
 /*-----------------------------------*\
   #CUSTOM PROPERTY
 \*-----------------------------------*/
 :root {
-  /* colors - gradient */
   --bg-gradient-onyx: linear-gradient(to bottom right, hsl(240, 1%, 25%) 3%, hsl(0, 0%, 19%) 97%);
   --bg-gradient-jet: linear-gradient(to bottom right, hsla(240, 1%, 18%, 0.251) 0%, hsla(240, 2%, 11%, 0) 100%), hsl(240, 2%, 13%);
   --bg-gradient-yellow-1: linear-gradient(to bottom right, hsl(45, 100%, 71%) 0%, hsla(36, 100%, 69%, 0) 50%);
   --bg-gradient-yellow-2: linear-gradient(135deg, hsla(45, 100%, 71%, 0.251) 0%, hsla(35, 100%, 68%, 0) 59.86%), hsl(240, 2%, 13%);
   --border-gradient-onyx: linear-gradient(to bottom right, hsl(0, 0%, 25%) 0%, hsla(0, 0%, 25%, 0) 50%);
-  --blue-gold-gradient: linear-gradient(to right, var(--electric-blue), var(--modern-gold));
+  --blue-gold-gradient: linear-gradient(to right, hsl(210, 100%, 60%), hsl(42, 100%, 70%));
 
-  /* colors - solid */
   --jet: hsl(0, 0%, 22%);
   --onyx: hsl(240, 1%, 17%);
   --eerie-black-1: hsl(240, 2%, 13%);
@@ -30,9 +25,7 @@
   --vegas-gold: hsl(45, 54%, 58%);
   --light-gray: hsl(0, 0%, 84%);
   --light-gray-70: hsla(0, 0%, 84%, 0.7);
-  --bittersweet-shimmer: hsl(0, 43%, 51%);
 
-  /* typography */
   --ff-poppins: 'Poppins', sans-serif;
   --fs-1: 24px;
   --fs-2: 18px;
@@ -47,18 +40,15 @@
   --fw-500: 500;
   --fw-600: 600;
 
-  /* shadow */
   --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.25);
   --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.25);
   --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.25);
   --shadow-4: 0 25px 50px hsla(0, 0%, 0%, 0.15);
   --shadow-5: 0 24px 80px hsla(0, 0%, 0%, 0.25);
 
-  /* transition */
   --transition-1: 0.25s ease;
   --transition-2: 0.5s ease-in-out;
   --transition-3: 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
-  --transition-4: 0.4s ease-out;
 }
 
 /*-----------------------------------*\
@@ -80,13 +70,6 @@ button {
   border: none;
   text-align: justify;
   cursor: pointer;
-}
-
-input, textarea {
-  display: block;
-  width: 100%;
-  background: none;
-  font: inherit;
 }
 
 ::selection {
@@ -190,23 +173,6 @@ article.active {
   border-radius: 3px;
 }
 
-.has-scrollbar::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-
-.has-scrollbar::-webkit-scrollbar-track {
-  background: var(--onyx);
-  border-radius: 5px;
-}
-
-.has-scrollbar::-webkit-scrollbar-thumb {
-  background: var(--electric-blue);
-  border-radius: 5px;
-}
-
-.has-scrollbar::-webkit-scrollbar-button { width: 20px; }
-
 .content-card {
   position: relative;
   background: var(--border-gradient-onyx);
@@ -227,29 +193,11 @@ article.active {
   z-index: -1;
 }
 
-.content-card {
+.content-card, .service-item, .certificate-item {
   transition: transform var(--transition-3), box-shadow var(--transition-3);
 }
 
-.content-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-4);
-}
-
-.service-item {
-  transition: transform var(--transition-3), box-shadow var(--transition-3);
-}
-
-.service-item:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-3);
-}
-
-.certificate-item {
-  transition: transform var(--transition-3), box-shadow var(--transition-3);
-}
-
-.certificate-item:hover {
+.content-card:hover, .service-item:hover, .certificate-item:hover {
   transform: translateY(-5px);
   box-shadow: var(--shadow-3);
 }
@@ -383,8 +331,6 @@ main {
   font-size: var(--fs-7);
 }
 
-.contact-info address { font-style: normal; }
-
 .social-list {
   display: flex;
   justify-content: flex-start;
@@ -392,12 +338,6 @@ main {
   gap: 15px;
   padding-bottom: 4px;
   padding-left: 7px;
-}
-
-.social-link {
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .social-item .social-link {
@@ -598,14 +538,6 @@ ion-icon { pointer-events: none; }
   background: var(--blue-gold-gradient);
 }
 
-@media (min-width: 580px) {
-  .timeline-item::after {
-    height: 8px;
-    width: 8px;
-    left: -43px;
-  }
-}
-
 /*-----------------------------------*\
   #CERTIFICATION
 \*-----------------------------------*/
@@ -648,15 +580,92 @@ ion-icon { pointer-events: none; }
 
 .certificate-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
+}
+
+.cert-section {
+  margin-bottom: 30px;
+}
+
+.cert-section-title {
+  font-size: var(--fs-4);
+  margin-bottom: 20px;
+  padding-left: 5px;
+  border-left: 3px solid var(--electric-blue);
+}
+
+.archive-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 15px 20px;
+  background: var(--border-gradient-onyx);
+  border-radius: 14px;
+  color: var(--white-2);
+  font-size: var(--fs-5);
+  font-weight: var(--fw-500);
+  cursor: pointer;
+  transition: all var(--transition-1);
+  margin-bottom: 15px;
+}
+
+.archive-toggle-btn:hover {
+  background: var(--bg-gradient-yellow-1);
+  transform: translateY(-2px);
+}
+
+.archive-toggle-btn .toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-2);
+}
+
+.archive-toggle-btn .toggle-icon ion-icon {
+  font-size: 20px;
+  color: var(--electric-blue);
+}
+
+.archive-toggle-btn .toggle-text {
+  flex: 1;
+  text-align: left;
+}
+
+.archive-toggle-btn .archive-count {
+  font-size: var(--fs-7);
+  color: var(--light-gray-70);
+  font-weight: var(--fw-300);
+}
+
+.archived-content {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease-out, opacity 0.4s ease-out;
+  visibility: hidden;
+}
+
+.archived-content.expanded {
+  max-height: 2000px;
+  opacity: 1;
+  visibility: visible;
+  transition: max-height 0.6s ease-in, opacity 0.5s ease-in;
+}
+
+.archive-toggle-btn[aria-expanded="true"] .toggle-icon {
+  transform: rotate(180deg);
+}
+
+.archived-grid {
+  margin-top: 10px;
 }
 
 .certificate-item {
   background: var(--border-gradient-onyx);
   border-radius: 14px;
   overflow: hidden;
-  transition: var(--transition-1);
   cursor: pointer;
 }
 
@@ -686,6 +695,11 @@ ion-icon { pointer-events: none; }
   background: hsla(0, 0%, 0%, 0.3);
 }
 
+.certificate-hover:hover {
+  opacity: 0.8;
+  background: hsla(0, 0%, 0%, 0.5);
+}
+
 .certificate-content { padding: 15px; }
 .certificate-content .h3 {
   margin-bottom: 5px;
@@ -713,12 +727,6 @@ ion-icon { pointer-events: none; }
   text-decoration: underline;
 }
 
-.cert-link.disabled {
-  color: var(--light-gray-70);
-  pointer-events: none;
-  text-decoration: none;
-}
-
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -738,7 +746,11 @@ ion-icon { pointer-events: none; }
   display: none;
   background: var(--eerie-black-2);
   padding: 10px;
-  pointer-events: auto;
+}
+
+.certificate-preview.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
 }
 
 .certificate-preview img {
@@ -746,11 +758,6 @@ ion-icon { pointer-events: none; }
   max-height: calc(80vh - 20px);
   object-fit: contain;
   border-radius: 8px;
-}
-
-.certificate-preview.active {
-  display: block;
-  animation: fadeIn 0.3s ease;
 }
 
 .preview-overlay {
@@ -762,7 +769,6 @@ ion-icon { pointer-events: none; }
   background: rgba(0, 0, 0, 0.8);
   z-index: 998;
   display: none;
-  pointer-events: auto;
 }
 
 .preview-overlay.active {
@@ -801,21 +807,9 @@ ion-icon { pointer-events: none; }
   font-size: 18px;
 }
 
-.certificate-hover {
-  cursor: pointer;
-}
-
-.certificate-hover:hover {
-  opacity: 0.8;
-  background: hsla(0, 0%, 0%, 0.5);
-}
-
 /*-----------------------------------*\
   #RESPONSIVE
 \*-----------------------------------*/
-@media (min-width: 450px) {
-}
-
 @media (min-width: 580px) {
   :root {
     --fs-1: 32px;
@@ -920,7 +914,6 @@ ion-icon { pointer-events: none; }
 
 @media (min-width: 768px) {
   .sidebar, article { width: 700px; }
-  .has-scrollbar::-webkit-scrollbar-button { width: 100px; }
   .contacts-list { grid-template-columns: 1fr 1fr; gap: 30px 15px; }
   .navbar-link { --fs-8: 15px; }
 }
@@ -1039,11 +1032,5 @@ ion-icon { pointer-events: none; }
 @media (max-width: 580px) {
   .certificate-grid {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (min-width: 1250px) {
-  .certificate-item {
-    max-width: 320px;
   }
 }

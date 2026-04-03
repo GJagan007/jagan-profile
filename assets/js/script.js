@@ -1,13 +1,11 @@
 'use strict';
 
 document.addEventListener('DOMContentLoaded', function() {
-  // Helper functions
   const toggleActive = (element) => element.classList.toggle('active');
   const setActive = (element, isActive) => element.classList.toggle('active', isActive);
 
   // Certificate Preview System
   const initCertificatePreview = () => {
-    // Create overlay and preview elements
     const overlay = document.createElement('div');
     overlay.className = 'preview-overlay';
     document.body.appendChild(overlay);
@@ -23,7 +21,6 @@ document.addEventListener('DOMContentLoaded', function() {
     document.body.appendChild(preview);
 
     let currentPreview = null;
-    // Show/hide preview functions
     const showPreview = (imgSrc) => {
       if (currentPreview !== imgSrc) {
         preview.querySelector('img').src = imgSrc;
@@ -41,24 +38,22 @@ document.addEventListener('DOMContentLoaded', function() {
       currentPreview = null;
     };
 
-    // Event listeners
     overlay.addEventListener('click', hidePreview);
     preview.querySelector('.preview-close-btn').addEventListener('click', hidePreview);
 
-    // Setup certificate items - only show preview when clicking eye icon
     document.querySelectorAll('.certificate-item').forEach(item => {
       const imgSrc = item.querySelector('img').src;
       const eyeIcon = item.querySelector('.certificate-hover');
-      const viewBtn = item.querySelector('.cert-link:not(.disabled)');
+      const viewBtn = item.querySelector('.cert-link');
 
-      // Show preview when clicking on the eye icon
-      eyeIcon.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        showPreview(imgSrc);
-      });
+      if (eyeIcon) {
+        eyeIcon.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          showPreview(imgSrc);
+        });
+      }
 
-      // Handle view button click
       if (viewBtn) {
         viewBtn.addEventListener('click', (e) => {
           e.preventDefault();
@@ -67,7 +62,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
       }
 
-      // Prevent default behavior for other clicks on the item
       item.addEventListener('click', (e) => {
         if (!e.target.closest('.certificate-hover') && !e.target.closest('.cert-link')) {
           e.preventDefault();
@@ -76,11 +70,8 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     });
 
-    // Close preview when pressing Escape key
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        hidePreview();
-      }
+      if (e.key === 'Escape') hidePreview();
     });
   };
 
@@ -109,32 +100,40 @@ document.addEventListener('DOMContentLoaded', function() {
   tabBtns.forEach(btn => {
     btn.addEventListener("click", () => {
       const tabId = btn.dataset.tabBtn;
-      tabBtns.forEach(b => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
+      tabBtns.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
       tabContents.forEach(content => {
-        const isActive = content.dataset.tabContent === tabId;
-        setActive(content, isActive);
-        content.setAttribute("aria-hidden", !isActive);
+        setActive(content, content.dataset.tabContent === tabId);
       });
     });
   });
 
-  // External links
-  document.querySelectorAll('a[href^="http"]:not(.cert-link), a[href^="mailto:"], a[href^="tel:"]').forEach(link => {
-    if (!link.classList.contains('disabled')) {
-      link.setAttribute('target', '_blank');
-      link.setAttribute('rel', 'noopener noreferrer');
-    }
-  });
+  // Archive Toggle Functionality
+  const initArchiveToggle = () => {
+    const archiveToggleBtns = document.querySelectorAll('[data-archive-toggle]');
+    
+    archiveToggleBtns.forEach(btn => {
+      const archiveContent = btn.nextElementSibling;
+      const isExpanded = archiveContent && archiveContent.classList.contains('expanded');
+      
+      btn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+      
+      btn.addEventListener('click', () => {
+        if (archiveContent) {
+          const isNowExpanded = !archiveContent.classList.contains('expanded');
+          
+          if (isNowExpanded) {
+            archiveContent.classList.add('expanded');
+            btn.setAttribute('aria-expanded', 'true');
+          } else {
+            archiveContent.classList.remove('expanded');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        }
+      });
+    });
+  };
 
-  // Footer year
-  const yearElement = document.querySelector('[data-current-year]');
-  if (yearElement) yearElement.textContent = new Date().getFullYear();
-
-  // Initialize systems
   initCertificatePreview();
+  initArchiveToggle();
 });
