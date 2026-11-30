@@ -4,26 +4,50 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jagan G - Personal Profile</title>
-  <link rel="shortcut icon" href="./assets/images/gj-logo.png" loading="lazy" alt="Jagan G Logo" type="image/x-icon">
+  <title>Jagan G - AI/ML Enthusiast & Full Stack Developer</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Jagan G — B.Tech CSE (AI/ML) student at SRM IST Tiruchirapalli. AI/ML enthusiast, full-stack developer, hackathon participant, and content creator. Explore my certifications, internships, and projects.">
+  <meta name="keywords" content="Jagan G, AI ML, portfolio, SRM IST, full stack developer, machine learning, hackathon, certifications, Python developer">
+  <meta name="author" content="Jagan G">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jagan G — AI/ML Enthusiast & Full Stack Developer">
+  <meta property="og:description" content="B.Tech CSE (AI/ML) student at SRM IST. Explore my certifications, internships, hackathons, and live projects.">
+  <meta property="og:image" content="./assets/images/og-preview.png">
+  <meta property="og:url" content="https://gjagan007.github.io/">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jagan G — AI/ML Enthusiast">
+  <meta name="twitter:description" content="B.Tech CSE (AI/ML) student at SRM IST. Portfolio, certifications, and projects.">
+
+  <link rel="shortcut icon" href="./assets/images/gj-logo.png" type="image/x-icon">
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Preload critical assets -->
+  <link rel="preload" as="image" href="./assets/images/gj-avatar.png">
 </head>
 <body>
-  <main>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <main id="main-content">
     <!-- SIDEBAR -->
     <aside class="sidebar" data-sidebar>
       <div class="sidebar-info">
         <figure class="avatar-box">
-          <img src="./assets/images/gj-avatar.png" loading="lazy" alt="Jagan G Avatar" width="80">
+          <img src="./assets/images/gj-avatar.png" alt="Jagan G — profile avatar" width="80" decoding="async">
         </figure>
         <div class="info-content">
           <h1 class="name" title="Jagan G">Jagan G</h1>
           <p class="title">AI/ML ENTHUSIAST</p>
         </div>
-        <button class="info_more-btn" data-sidebar-btn>
+        <button class="info_more-btn" data-sidebar-btn aria-label="Toggle contact information">
           <span>Toggle Contact Information</span>
           <ion-icon name="chevron-down"></ion-icon>
         </button>
@@ -34,7 +58,7 @@
         <ul class="contacts-list">
           <li class="contact-item">
             <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
+              <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
             </div>
             <div class="contact-info">
               <p class="contact-title">Email</p>
@@ -43,25 +67,12 @@
           </li>
           <li class="contact-item">
             <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
+              <ion-icon name="phone-portrait-outline" aria-hidden="true"></ion-icon>
             </div>
             <div class="contact-info">
               <p class="contact-title">Phone</p>
               <a href="tel:+91-96320-54321" class="contact-link" title="+91-96320-54321">+91-96320-54321</a>
             </div>
-          </li>
-        </ul>
-        <div class="separator"></div>
-        <ul class="social-list">
-          <li class="social-item" title="https://linkedin.com/in/gjagan007/">
-            <a href="https://linkedin.com/in/gjagan007/" class="social-link" target="_blank" rel="noopener noreferrer">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </a>
-          </li>
-          <li class="social-item" title="https://github.com/gjagan007">
-            <a href="https://github.com/gjagan007" class="social-link" target="_blank" rel="noopener noreferrer">
-               <ion-icon name="logo-github"></ion-icon>
-            </a>
           </li>
         </ul>
       </div>
@@ -71,17 +82,23 @@
     <aside class="right-sidebar" data-right-sidebar>
       <div class="right-sidebar-info">
         <h2 class="h2 right-sidebar-title">Featured Projects</h2>
-        
+
         <div class="project-list">
           <!-- Project 1 -->
           <div class="project-item">
             <div class="project-header">
-              <a href="https://weathersphere-project.vercel.app//" class="project-title-link" target="_blank" rel="noopener noreferrer">
+              <a href="https://weathersphere-project.vercel.app/" class="project-title-link" target="_blank" rel="noopener noreferrer">
                 <h3 class="h4 project-title">WeatherSphere</h3>
               </a>
-              <a href="https://github.com/GJagan007/WeatherSphere" class="project-github-link" target="_blank" rel="noopener noreferrer" title="View on GitHub">
-                <ion-icon name="logo-github"></ion-icon>
+              <a href="https://github.com/GJagan007/WeatherSphere" class="project-github-link" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="WeatherSphere GitHub repository">
+                <ion-icon name="logo-github" aria-hidden="true"></ion-icon>
               </a>
+            </div>
+            <p class="project-text">Real-time weather dashboard with location-based forecasts and a clean UI.</p>
+            <div class="project-tags">
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">API</span>
+              <span class="project-tag">CSS</span>
             </div>
           </div>
 
@@ -91,9 +108,15 @@
               <a href="https://marine-debris-detection-1.vercel.app/" class="project-title-link" target="_blank" rel="noopener noreferrer">
                 <h3 class="h4 project-title">AI Marine Detection</h3>
               </a>
-              <a href="https://github.com/GJagan007/TR-103-Cognitive-Knights" class="project-github-link" target="_blank" rel="noopener noreferrer" title="View on GitHub">
-                <ion-icon name="logo-github"></ion-icon>
+              <a href="https://github.com/GJagan007/TR-103-Cognitive-Knights" class="project-github-link" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="AI Marine Detection GitHub repository">
+                <ion-icon name="logo-github" aria-hidden="true"></ion-icon>
               </a>
+            </div>
+            <p class="project-text">Computer vision model detecting marine debris from images to support ocean cleanup.</p>
+            <div class="project-tags">
+              <span class="project-tag">Python</span>
+              <span class="project-tag">TensorFlow</span>
+              <span class="project-tag">OpenCV</span>
             </div>
           </div>
 
@@ -104,11 +127,16 @@
                 <h3 class="h4 project-title">AI Identity Copyright Framework</h3>
                 <span class="project-badge under-development">Under Development</span>
               </span>
-              <a href="https://github.com/GJagan007/AI-Identity-Copyright-Framework" class="project-github-link" target="_blank" rel="noopener noreferrer" title="View on GitHub">
-                <ion-icon name="logo-github"></ion-icon>
+              <a href="https://github.com/GJagan007/AI-Identity-Copyright-Framework" class="project-github-link" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="AI Identity Copyright Framework GitHub repository">
+                <ion-icon name="logo-github" aria-hidden="true"></ion-icon>
               </a>
             </div>
-            <p class="project-text">A Research-Driven Framework for Protecting Digital Identity.</p>
+            <p class="project-text">A research-driven framework for protecting digital identity in the age of generative AI.</p>
+            <div class="project-tags">
+              <span class="project-tag">Python</span>
+              <span class="project-tag">Research</span>
+              <span class="project-tag">AI Ethics</span>
+            </div>
           </div>
         </div>
       </div>
@@ -116,10 +144,10 @@
 
     <div class="main-content">
       <!-- NAVBAR -->
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Main navigation">
         <ul class="navbar-list">
           <li class="navbar-item">
-            <button class="navbar-link active" data-nav-link>About</button>
+            <button class="navbar-link active" data-nav-link aria-current="page">About</button>
           </li>
           <li class="navbar-item">
             <button class="navbar-link" data-nav-link>Profile</button>
@@ -135,12 +163,33 @@
         <header data-animate>
           <h2 class="h2 article-title">About me</h2>
         </header>
+
+        <!-- Stats Banner -->
+        <section class="stats-banner" data-animate aria-label="Highlights">
+          <div class="stat-item">
+            <span class="stat-number" data-count="13">13</span>
+            <span class="stat-label">Certifications</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="3">3</span>
+            <span class="stat-label">Hackathons</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="7">7</span>
+            <span class="stat-label">Internships</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="3">3</span>
+            <span class="stat-label">Live Projects</span>
+          </div>
+        </section>
+
         <section class="about-text" data-animate>
           <p>
             I'm Jagan G, currently pursuing a <b><u>B.Tech in Computer Science and Engineering with a specialization in Artificial Intelligence and Machine Learning</u></b>. I'm passionate about using intelligent systems, data driven models, and full stack development to address real world challenges.
           </p>
           <p>
-            As I begin my journey in the field of <b><u>AI</u></b>, I strive not only to grow as a developer but also as a thoughtful innovator committed to building purposeful solutions with curiosity, creativity, and impact. 
+            As I begin my journey in the field of <b><u>AI</u></b>, I strive not only to grow as a developer but also as a thoughtful innovator committed to building purposeful solutions with curiosity, creativity, and impact.
           </p>
           <p>
             I'm eager to learn, collaborate, and contribute meaningfully to the evolving landscape of <b><u>Artificial Intelligence</u></b>.
@@ -152,49 +201,63 @@
           <ul class="service-list">
             <li class="service-item">
               <div class="service-icon-box">
-                <img src="./assets/images/icon-programming.svg" alt="Programming Languages icon" loading="lazy" width="40">
+                <img src="./assets/images/icon-programming.svg" alt="Programming languages icon" loading="lazy" width="40" decoding="async">
               </div>
               <div class="service-content-box">
                 <h4 class="h4 service-item-title">Programming Languages</h4>
                 <p class="service-item-text">
-                  Experienced in Diverse Programming Languages, specializing in Full Stack Development and Foundational AI/ML concepts.
+                  Experienced in diverse programming languages, specializing in full stack development and foundational AI/ML concepts.
                 </p>
               </div>
             </li>
             <li class="service-item">
               <div class="service-icon-box">
-                <img src="./assets/images/icon-python.svg" alt="Python Programming icon" loading="lazy" width="40">
+                <img src="./assets/images/icon-python.svg" alt="Python programming icon" loading="lazy" width="40" decoding="async">
               </div>
               <div class="service-content-box">
                 <h4 class="h4 service-item-title">Python Programming</h4>
                 <p class="service-item-text">
-                  Using Python for Scripting, Automation, Exploring Backend Development and AI/ML Foundations.
+                  Using Python for scripting, automation, backend development, and AI/ML foundations.
                 </p>
               </div>
             </li>
             <li class="service-item">
               <div class="service-icon-box">
-                <img src="./assets/images/icon-content.svg" alt="Content Editing & Digital Tools icon" loading="lazy" width="40">
+                <img src="./assets/images/icon-content.svg" alt="Content editing and digital tools icon" loading="lazy" width="40" decoding="async">
               </div>
               <div class="service-content-box">
                 <h4 class="h4 service-item-title">Content Editing & Digital Tools</h4>
                 <p class="service-item-text">
-                  Creating engaging content with CapCut and Canva through Editing, Transitions, and Design.
+                  Creating engaging content with CapCut and Canva through editing, transitions, and design.
                 </p>
               </div>
             </li>
             <li class="service-item">
               <div class="service-icon-box">
-                <img src="./assets/images/icon-photo.svg" alt="Photography & Videography icon" loading="lazy" width="40">
+                <img src="./assets/images/icon-photo.svg" alt="Photography and videography icon" loading="lazy" width="40" decoding="async">
               </div>
               <div class="service-content-box">
                 <h4 class="h4 service-item-title">Photography & Videography</h4>
                 <p class="service-item-text">
-                  Capturing Moments in Photos with precise Framing, and telling stories in Videos through thoughtful Sequencing and Editing.
+                  Capturing moments with precise framing, and telling stories through thoughtful sequencing and editing.
                 </p>
               </div>
             </li>
           </ul>
+        </section>
+
+        <!-- Contact CTA -->
+        <section class="contact-cta" data-animate>
+          <h3 class="h3 contact-cta-title">Let's Connect</h3>
+          <p class="contact-cta-text">Open to collaborations, internships, and exciting AI/ML projects.</p>
+          <div class="contact-cta-actions">
+            <a href="https://linkedin.com/in/gjagan007/" target="_blank" rel="noopener noreferrer" class="cta-btn primary">
+              <ion-icon name="logo-linkedin" aria-hidden="true"></ion-icon> LinkedIn
+            </a>
+            <a href="https://github.com/gjagan007" target="_blank" rel="noopener noreferrer" class="cta-btn secondary">
+              <ion-icon name="logo-github" aria-hidden="true"></ion-icon> GitHub
+            </a>
+          </div>
         </section>
       </article>
 
@@ -206,7 +269,7 @@
         <section class="timeline" data-animate>
           <div class="title-wrapper">
             <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
+              <ion-icon name="book-outline" aria-hidden="true"></ion-icon>
             </div>
             <h3 class="h3">Education</h3>
           </div>
@@ -229,7 +292,7 @@
               <h4 class="h4 timeline-item-title">The Oxford Senior Secondary School, Bangalore, Karnataka</h4>
               <span>2011 — 2021</span>
               <p class="timeline-text">
-               Studied till Class 8th.
+                Studied till Class 8th.
               </p>
             </li>
           </ol>
@@ -284,66 +347,81 @@
           <h2 class="h2 article-title">Certification</h2>
         </header>
 
-        <div class="certification-tabs" data-animate>
-          <button class="tab-btn active" data-tab-btn="professional">Professional</button>
-          <button class="tab-btn" data-tab-btn="hackathons">Hackathons</button>
-          <button class="tab-btn" data-tab-btn="internships">Internships</button>
+        <!-- Search + Tabs -->
+        <div class="cert-controls" data-animate>
+          <div class="certification-tabs" role="tablist" aria-label="Certification categories">
+            <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-professional" data-tab-btn="professional">Professional</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-hackathons" data-tab-btn="hackathons">Hackathons</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-internships" data-tab-btn="internships">Internships</button>
+          </div>
+          <div class="cert-search-wrapper">
+            <ion-icon name="search-outline" class="cert-search-icon" aria-hidden="true"></ion-icon>
+            <input type="search" class="cert-search" placeholder="Search certificates..." aria-label="Search certificates" data-cert-search>
+          </div>
         </div>
 
+        <p class="cert-no-results" data-no-results hidden>No certificates match your search.</p>
+
         <!-- Professional Certificates -->
-        <div class="tab-content active" data-tab-content="professional">
+        <div class="tab-content active" role="tabpanel" id="tab-professional" data-tab-content="professional">
           <div class="cert-section">
             <h3 class="h3 cert-section-title">Recent Certificates</h3>
             <div class="certificate-grid recent-grid">
-              <div class="certificate-item" data-animate>
+              <div class="certificate-item" data-animate data-cert-name="MATLAB Symbolic Math Onramp" data-cert-issuer="MATLAB">
                 <figure class="certificate-img">
-                  <img src="./assets/images/MATLAB Symbolic Math Onramp.jpg" alt="MATLAB Symbolic Math Onramp" loading="lazy" width="280" height="200">
+                  <img src="./assets/images/MATLAB Symbolic Math Onramp.jpg" alt="MATLAB Symbolic Math Onramp certificate" loading="lazy" width="280" height="200" decoding="async">
+                  <span class="cert-date-ribbon">Sep 2026</span>
+                  <span class="cert-new-badge">NEW</span>
                   <div class="certificate-hover">
-                    <ion-icon name="eye-outline"></ion-icon>
+                    <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
                   </div>
                 </figure>
                 <div class="certificate-content">
                   <h3 class="h3">MATLAB Symbolic Math Onramp</h3>
-                  <p class="cert-meta">MATLAB | 20 September, 2026</p>
+                  <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> MATLAB | 20 September, 2026</p>
                   <a href="#" class="cert-link">View Certificate</a>
                 </div>
               </div>
-              <div class="certificate-item" data-animate>
+              <div class="certificate-item" data-animate data-cert-name="Adobe University Hackathon" data-cert-issuer="Unstop">
                 <figure class="certificate-img">
-                  <img src="./assets/images/Adobe University Hackathon.jpg" alt="Adobe University Hackathon" loading="lazy" width="280" height="200">
+                  <img src="./assets/images/Adobe University Hackathon.jpg" alt="Adobe University Hackathon certificate" loading="lazy" width="280" height="200" decoding="async">
+                  <span class="cert-date-ribbon">Aug 2026</span>
+                  <span class="cert-new-badge">NEW</span>
                   <div class="certificate-hover">
-                    <ion-icon name="eye-outline"></ion-icon>
+                    <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
                   </div>
                 </figure>
                 <div class="certificate-content">
                   <h3 class="h3">Adobe University Hackathon</h3>
-                  <p class="cert-meta">Unstop | 9 August, 2026</p>
+                  <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> Unstop | 9 August, 2026</p>
                   <a href="#" class="cert-link">View Certificate</a>
                 </div>
               </div>
-              <div class="certificate-item" data-animate>
+              <div class="certificate-item" data-animate data-cert-name="Samsung Galaxy AI Treasure Hunt" data-cert-issuer="Unstop">
                 <figure class="certificate-img">
-                  <img src="./assets/images/Samsung Galaxy AI Treasure Hunt.jpg" alt="Samsung Galaxy AI Treasure Hunt" loading="lazy" width="280" height="200">
+                  <img src="./assets/images/Samsung Galaxy AI Treasure Hunt.jpg" alt="Samsung Galaxy AI Treasure Hunt certificate" loading="lazy" width="280" height="200" decoding="async">
+                  <span class="cert-date-ribbon">Jun 2026</span>
                   <div class="certificate-hover">
-                    <ion-icon name="eye-outline"></ion-icon>
+                    <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
                   </div>
                 </figure>
                 <div class="certificate-content">
                   <h3 class="h3">Samsung Galaxy AI Treasure Hunt</h3>
-                  <p class="cert-meta">Unstop | 25 June, 2026</p>
+                  <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> Unstop | 25 June, 2026</p>
                   <a href="#" class="cert-link">View Certificate</a>
                 </div>
               </div>
-              <div class="certificate-item" data-animate>
+              <div class="certificate-item" data-animate data-cert-name="Mock Tests and Interviews" data-cert-issuer="Unstop">
                 <figure class="certificate-img">
-                  <img src="./assets/images/Mock Tests and Interviews.jpg" alt="Mock Tests and Interviews" loading="lazy" width="280" height="200">
+                  <img src="./assets/images/Mock Tests and Interviews.jpg" alt="Mock Tests and Interviews certificate" loading="lazy" width="280" height="200" decoding="async">
+                  <span class="cert-date-ribbon">Jun 2026</span>
                   <div class="certificate-hover">
-                    <ion-icon name="eye-outline"></ion-icon>
+                    <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
                   </div>
                 </figure>
                 <div class="certificate-content">
                   <h3 class="h3">Mock Tests and Interviews</h3>
-                  <p class="cert-meta">Unstop | 13 June, 2026</p>
+                  <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> Unstop | 13 June, 2026</p>
                   <a href="#" class="cert-link">View Certificate</a>
                 </div>
               </div>
@@ -351,129 +429,138 @@
           </div>
 
           <div class="cert-section archived-section">
-            <button class="archive-toggle-btn" data-archive-toggle>
+            <button class="archive-toggle-btn" data-archive-toggle aria-expanded="false">
               <span class="toggle-icon">
-                <ion-icon name="chevron-down-outline"></ion-icon>
+                <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
               </span>
               <span class="toggle-text">Archived Certificates</span>
               <span class="archive-count">(9 certificates)</span>
             </button>
             <div class="archived-content" data-archive-content>
               <div class="certificate-grid archived-grid">
-              <div class="certificate-item" data-animate>
-                <figure class="certificate-img">
-                  <img src="./assets/images/Introduction to Artificial Intelligence.jpg" alt="Introduction to Artificial Intelligence" loading="lazy" width="280" height="200">
-                  <div class="certificate-hover">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                </figure>
-                <div class="certificate-content">
-                  <h3 class="h3">Introduction to Artificial Intelligence</h3>
-                  <p class="cert-meta">SimpliLearn | 8 June, 2026</p>
-                  <a href="#" class="cert-link">View Certificate</a>
-                </div>
-              </div>
-              <div class="certificate-item" data-animate>
-                <figure class="certificate-img">
-                  <img src="./assets/images/Introduction to Generative AI Studio.jpg" alt="Introduction to Generative AI Studio" loading="lazy" width="280" height="200">
-                  <div class="certificate-hover">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                </figure>
-                <div class="certificate-content">
-                  <h3 class="h3">Introduction to Generative AI Studio</h3>
-                  <p class="cert-meta">Google Cloud | 8 June, 2026</p>
-                  <a href="#" class="cert-link">View Certificate</a>
-                </div>
-              </div>
-              <div class="certificate-item" data-animate>
-                <figure class="certificate-img">
-                  <img src="./assets/images/Gemini Certified Student.jpg" alt="Gemini Certified Student" loading="lazy" width="280" height="200">
-                  <div class="certificate-hover">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                </figure>
-                <div class="certificate-content">
-                  <h3 class="h3">Gemini Certified Student</h3>
-                  <p class="cert-meta">Google | 2 June, 2026</p>
-                  <a href="#" class="cert-link">View Certificate</a>
-                </div>
-              </div>
-              <div class="certificate-item" data-animate>
-                <figure class="certificate-img">
-                  <img src="./assets/images/MATLAB Curve Fitting Onramp.jpg" alt="MATLAB Curve Fitting Onramp" loading="lazy" width="280" height="200">
-                  <div class="certificate-hover">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                </figure>
-                <div class="certificate-content">
-                  <h3 class="h3">MATLAB Curve Fitting Onramp</h3>
-                  <p class="cert-meta">MATLAB | 27 March, 2026</p>
-                  <a href="#" class="cert-link">View Certificate</a>
-                </div>
-              </div>
-              <div class="certificate-item" data-animate>
-                <figure class="certificate-img">
-                  <img src="./assets/images/IBM Getting Started with AI.jpg" alt="IBM Getting Started with AI" loading="lazy" width="280" height="200">
-                  <div class="certificate-hover">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                </figure>
-                <div class="certificate-content">
-                  <h3 class="h3">IBM Getting Started with AI</h3>
-                  <p class="cert-meta">IBM | 25 March, 2026</p>
-                  <a href="#" class="cert-link">View Certificate</a>
-                </div>
-              </div>
-                <div class="certificate-item" data-animate>
-                <figure class="certificate-img">
-                  <img src="./assets/images/MATLAB Onramp.jpg" alt="MATLAB Onramp" loading="lazy" width="280" height="200">
-                  <div class="certificate-hover">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                </figure>
-                <div class="certificate-content">
-                  <h3 class="h3">MATLAB Onramp</h3>
-                  <p class="cert-meta">MATLAB | 14 October, 2025</p>
-                  <a href="#" class="cert-link">View Certificate</a>
-                </div>
-              </div>
-                <div class="certificate-item" data-animate>
+                <div class="certificate-item" data-animate data-cert-name="Introduction to Artificial Intelligence" data-cert-issuer="SimpliLearn">
                   <figure class="certificate-img">
-                    <img src="./assets/images/MongoDB Basic for Students.jpg" alt="MongoDB Basic for Students" loading="lazy" width="280" height="200">
+                    <img src="./assets/images/Introduction to Artificial Intelligence.jpg" alt="Introduction to Artificial Intelligence certificate" loading="lazy" width="280" height="200" decoding="async">
+                    <span class="cert-date-ribbon">Jun 2026</span>
                     <div class="certificate-hover">
-                      <ion-icon name="eye-outline"></ion-icon>
+                      <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
+                    </div>
+                  </figure>
+                  <div class="certificate-content">
+                    <h3 class="h3">Introduction to Artificial Intelligence</h3>
+                    <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> SimpliLearn | 8 June, 2026</p>
+                    <a href="#" class="cert-link">View Certificate</a>
+                  </div>
+                </div>
+                <div class="certificate-item" data-animate data-cert-name="Introduction to Generative AI Studio" data-cert-issuer="Google Cloud">
+                  <figure class="certificate-img">
+                    <img src="./assets/images/Introduction to Generative AI Studio.jpg" alt="Introduction to Generative AI Studio certificate" loading="lazy" width="280" height="200" decoding="async">
+                    <span class="cert-date-ribbon">Jun 2026</span>
+                    <div class="certificate-hover">
+                      <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
+                    </div>
+                  </figure>
+                  <div class="certificate-content">
+                    <h3 class="h3">Introduction to Generative AI Studio</h3>
+                    <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> Google Cloud | 8 June, 2026</p>
+                    <a href="#" class="cert-link">View Certificate</a>
+                  </div>
+                </div>
+                <div class="certificate-item" data-animate data-cert-name="Gemini Certified Student" data-cert-issuer="Google">
+                  <figure class="certificate-img">
+                    <img src="./assets/images/Gemini Certified Student.jpg" alt="Gemini Certified Student certificate" loading="lazy" width="280" height="200" decoding="async">
+                    <span class="cert-date-ribbon">Jun 2026</span>
+                    <div class="certificate-hover">
+                      <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
+                    </div>
+                  </figure>
+                  <div class="certificate-content">
+                    <h3 class="h3">Gemini Certified Student</h3>
+                    <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> Google | 2 June, 2026</p>
+                    <a href="#" class="cert-link">View Certificate</a>
+                  </div>
+                </div>
+                <div class="certificate-item" data-animate data-cert-name="MATLAB Curve Fitting Onramp" data-cert-issuer="MATLAB">
+                  <figure class="certificate-img">
+                    <img src="./assets/images/MATLAB Curve Fitting Onramp.jpg" alt="MATLAB Curve Fitting Onramp certificate" loading="lazy" width="280" height="200" decoding="async">
+                    <span class="cert-date-ribbon">Mar 2026</span>
+                    <div class="certificate-hover">
+                      <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
+                    </div>
+                  </figure>
+                  <div class="certificate-content">
+                    <h3 class="h3">MATLAB Curve Fitting Onramp</h3>
+                    <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> MATLAB | 27 March, 2026</p>
+                    <a href="#" class="cert-link">View Certificate</a>
+                  </div>
+                </div>
+                <div class="certificate-item" data-animate data-cert-name="IBM Getting Started with AI" data-cert-issuer="IBM">
+                  <figure class="certificate-img">
+                    <img src="./assets/images/IBM Getting Started with AI.jpg" alt="IBM Getting Started with AI certificate" loading="lazy" width="280" height="200" decoding="async">
+                    <span class="cert-date-ribbon">Mar 2026</span>
+                    <div class="certificate-hover">
+                      <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
+                    </div>
+                  </figure>
+                  <div class="certificate-content">
+                    <h3 class="h3">IBM Getting Started with AI</h3>
+                    <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> IBM | 25 March, 2026</p>
+                    <a href="#" class="cert-link">View Certificate</a>
+                  </div>
+                </div>
+                <div class="certificate-item" data-animate data-cert-name="MATLAB Onramp" data-cert-issuer="MATLAB">
+                  <figure class="certificate-img">
+                    <img src="./assets/images/MATLAB Onramp.jpg" alt="MATLAB Onramp certificate" loading="lazy" width="280" height="200" decoding="async">
+                    <span class="cert-date-ribbon">Oct 2025</span>
+                    <div class="certificate-hover">
+                      <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
+                    </div>
+                  </figure>
+                  <div class="certificate-content">
+                    <h3 class="h3">MATLAB Onramp</h3>
+                    <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> MATLAB | 14 October, 2025</p>
+                    <a href="#" class="cert-link">View Certificate</a>
+                  </div>
+                </div>
+                <div class="certificate-item" data-animate data-cert-name="MongoDB Basic for Students" data-cert-issuer="MongoDB">
+                  <figure class="certificate-img">
+                    <img src="./assets/images/MongoDB Basic for Students.jpg" alt="MongoDB Basic for Students certificate" loading="lazy" width="280" height="200" decoding="async">
+                    <span class="cert-date-ribbon">Aug 2025</span>
+                    <div class="certificate-hover">
+                      <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
                     </div>
                   </figure>
                   <div class="certificate-content">
                     <h3 class="h3">MongoDB Basic for Students</h3>
-                    <p class="cert-meta">MongoDB | 14 August, 2025</p>
+                    <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> MongoDB | 14 August, 2025</p>
                     <a href="#" class="cert-link">View Certificate</a>
                   </div>
                 </div>
-                <div class="certificate-item" data-animate>
+                <div class="certificate-item" data-animate data-cert-name="HTML5, CSS3, Javascript, Bootstrap & jQuery Masterclass" data-cert-issuer="Udemy">
                   <figure class="certificate-img">
-                    <img src="./assets/images/HTML5, CSS3, Javascript, Bootstrap & jQuery Masterclass.jpg" alt="HTML5, CSS3, Javascript, Bootstrap & jQuery Masterclass" loading="lazy" width="280" height="200">
+                    <img src="./assets/images/HTML5, CSS3, Javascript, Bootstrap & jQuery Masterclass.jpg" alt="HTML5, CSS3, JavaScript, Bootstrap and jQuery Masterclass certificate" loading="lazy" width="280" height="200" decoding="async">
+                    <span class="cert-date-ribbon">Jul 2025</span>
                     <div class="certificate-hover">
-                      <ion-icon name="eye-outline"></ion-icon>
+                      <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
                     </div>
                   </figure>
                   <div class="certificate-content">
                     <h3 class="h3">HTML5, CSS3, Javascript, Bootstrap & jQuery Masterclass</h3>
-                    <p class="cert-meta">Udemy | 31 July, 2025</p>
+                    <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> Udemy | 31 July, 2025</p>
                     <a href="#" class="cert-link">View Certificate</a>
                   </div>
                 </div>
-                <div class="certificate-item" data-animate>
+                <div class="certificate-item" data-animate data-cert-name="Python for Beginners" data-cert-issuer="Udemy">
                   <figure class="certificate-img">
-                    <img src="./assets/images/Python for Beginners.jpg" alt="Python for Beginners" loading="lazy" width="280" height="200">
+                    <img src="./assets/images/Python for Beginners.jpg" alt="Python for Beginners certificate" loading="lazy" width="280" height="200" decoding="async">
+                    <span class="cert-date-ribbon">Jun 2025</span>
                     <div class="certificate-hover">
-                      <ion-icon name="eye-outline"></ion-icon>
+                      <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
                     </div>
                   </figure>
                   <div class="certificate-content">
                     <h3 class="h3">Python for Beginners</h3>
-                    <p class="cert-meta">Udemy | 30 June, 2025</p>
+                    <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> Udemy | 30 June, 2025</p>
                     <a href="#" class="cert-link">View Certificate</a>
                   </div>
                 </div>
@@ -483,155 +570,198 @@
         </div>
 
         <!-- Hackathons Certificates -->
-        <div class="tab-content" data-tab-content="hackathons">
+        <div class="tab-content" role="tabpanel" id="tab-hackathons" data-tab-content="hackathons">
           <div class="cert-section">
             <h3 class="h3 cert-section-title">Recent Certificates</h3>
+            <div class="certificate-grid recent-grid">
+              <div class="certificate-item" data-animate data-cert-name="Tensor 26" data-cert-issuer="SRMIST Tiruchirapalli">
+                <figure class="certificate-img">
+                  <img src="./assets/images/Tensor 26.jpg" alt="Tensor 26 hackathon certificate" loading="lazy" width="280" height="200" decoding="async">
+                  <span class="cert-date-ribbon">Apr 2026</span>
+                  <div class="certificate-hover">
+                    <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                </figure>
+                <div class="certificate-content">
+                  <h3 class="h3 hackathon-title">Tensor 26</h3>
+                  <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> SRMIST Tiruchirapalli | 16 April, 2026</p>
+                  <a href="#" class="cert-link">View Certificate</a>
+                </div>
+              </div>
+              <div class="certificate-item" data-animate data-cert-name="Datathon 2.0" data-cert-issuer="SRMIST Kattankulathur">
+                <figure class="certificate-img">
+                  <img src="./assets/images/Datathon 2.0.jpeg" alt="Datathon 2.0 hackathon certificate" loading="lazy" width="280" height="200" decoding="async">
+                  <span class="cert-date-ribbon">Mar 2026</span>
+                  <div class="certificate-hover">
+                    <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                </figure>
+                <div class="certificate-content">
+                  <h3 class="h3 hackathon-title">Datathon 2.0</h3>
+                  <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> SRMIST Kattankulathur | 17 March, 2026</p>
+                  <a href="#" class="cert-link">View Certificate</a>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="certificate-grid">
-            <div class="certificate-item" data-animate>
-              <figure class="certificate-img">
-                <img src="./assets/images/Tensor 26.jpg" alt="Tensor 26" loading="lazy" width="280" height="200">
-                <div class="certificate-hover">
-                  <ion-icon name="eye-outline"></ion-icon>
+
+          <div class="cert-section archived-section">
+            <button class="archive-toggle-btn" data-archive-toggle aria-expanded="false">
+              <span class="toggle-icon">
+                <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
+              </span>
+              <span class="toggle-text">Archived Certificates</span>
+              <span class="archive-count">(1 certificate)</span>
+            </button>
+            <div class="archived-content" data-archive-content>
+              <div class="certificate-grid archived-grid">
+                <div class="certificate-item" data-animate data-cert-name="Noob Hackfest" data-cert-issuer="SRMIST Tiruchirapalli">
+                  <figure class="certificate-img">
+                    <img src="./assets/images/Noob Hackfest.png" alt="Noob Hackfest hackathon certificate" loading="lazy" width="280" height="200" decoding="async">
+                    <span class="cert-date-ribbon">Feb 2026</span>
+                    <div class="certificate-hover">
+                      <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
+                    </div>
+                  </figure>
+                  <div class="certificate-content">
+                    <h3 class="h3 hackathon-title">Noob Hackfest</h3>
+                    <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> SRMIST Tiruchirapalli | 7 February, 2026</p>
+                    <a href="#" class="cert-link">View Certificate</a>
+                  </div>
                 </div>
-              </figure>
-              <div class="certificate-content">
-                <h3 class="h3 hackathon-title">Tensor 26</h3>
-                <p class="cert-meta">SRMIST Tiruchirapalli | 16 April, 2026</p>
-                <a href="#" class="cert-link">View Certificate</a>
-              </div>
-            </div>
-            <div class="certificate-item" data-animate>
-              <figure class="certificate-img">
-                <img src="./assets/images/Datathon 2.0.jpeg" alt="Datathon 2.0" loading="lazy" width="280" height="200">
-                <div class="certificate-hover">
-                  <ion-icon name="eye-outline"></ion-icon>
-                </div>
-              </figure>
-              <div class="certificate-content">
-                <h3 class="h3 hackathon-title">Datathon 2.0</h3>
-                <p class="cert-meta">SRMIST Kattankulathur | 17 March, 2026</p>
-                <a href="#" class="cert-link">View Certificate</a>
-              </div>
-            </div>
-            <div class="certificate-item" data-animate>
-              <figure class="certificate-img">
-                <img src="./assets/images/Noob Hackfest.png" alt="Noob Hackfest" loading="lazy" width="280" height="200">
-                <div class="certificate-hover">
-                  <ion-icon name="eye-outline"></ion-icon>
-                </div>
-              </figure>
-              <div class="certificate-content">
-                <h3 class="h3 hackathon-title">Noob Hackfest</h3>
-                <p class="cert-meta">SRMIST Tiruchirapalli | 7 February, 2026</p>
-                <a href="#" class="cert-link">View Certificate</a>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Internships Certificates -->
-        <div class="tab-content" data-tab-content="internships">
+        <div class="tab-content" role="tabpanel" id="tab-internships" data-tab-content="internships">
           <div class="cert-section">
             <h3 class="h3 cert-section-title">Recent Certificates</h3>
             <div class="certificate-grid recent-grid">
-              <div class="certificate-item" data-animate>
+              <div class="certificate-item" data-animate data-cert-name="Internship on Generative AI" data-cert-issuer="Pantech Solutions">
                 <figure class="certificate-img">
-                  <img src="./assets/images/Internship on Generative AI.png" alt="Internship on Generative AI" loading="lazy" width="280" height="200">
+                  <img src="./assets/images/Internship on Generative AI.png" alt="Internship on Generative AI certificate" loading="lazy" width="280" height="200" decoding="async">
+                  <span class="cert-date-ribbon">Oct 2026</span>
+                  <span class="cert-new-badge">NEW</span>
                   <div class="certificate-hover">
-                    <ion-icon name="eye-outline"></ion-icon>
+                    <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
                   </div>
                 </figure>
                 <div class="certificate-content">
                   <h3 class="h3">Internship on Generative AI</h3>
-                  <p class="cert-meta">Pantech Solutions | 12 October, 2026</p>
+                  <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> Pantech Solutions | 12 October, 2026</p>
                   <a href="#" class="cert-link">View Certificate</a>
                 </div>
               </div>
-              <div class="certificate-item" data-animate>
+              <div class="certificate-item" data-animate data-cert-name="Internship on Data Analytics" data-cert-issuer="Pantech Solutions">
                 <figure class="certificate-img">
-                  <img src="./assets/images/Internship on Data Analytics.png" alt="Internship on Data Analytics" loading="lazy" width="280" height="200">
+                  <img src="./assets/images/Internship on Data Analytics.png" alt="Internship on Data Analytics certificate" loading="lazy" width="280" height="200" decoding="async">
+                  <span class="cert-date-ribbon">Sep 2026</span>
                   <div class="certificate-hover">
-                    <ion-icon name="eye-outline"></ion-icon>
+                    <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
                   </div>
                 </figure>
                 <div class="certificate-content">
                   <h3 class="h3">Internship on Data Analytics</h3>
-                  <p class="cert-meta">Pantech Solutions | 15 September, 2026</p>
+                  <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> Pantech Solutions | 15 September, 2026</p>
                   <a href="#" class="cert-link">View Certificate</a>
                 </div>
               </div>
-              <div class="certificate-item" data-animate>
+              <div class="certificate-item" data-animate data-cert-name="Internship on Deep Learning" data-cert-issuer="Pantech Solutions">
                 <figure class="certificate-img">
-                  <img src="./assets/images/Internship on Deep Learning.png" alt="Internship on Deep Learning" loading="lazy" width="280" height="200">
+                  <img src="./assets/images/Internship on Deep Learning.png" alt="Internship on Deep Learning certificate" loading="lazy" width="280" height="200" decoding="async">
+                  <span class="cert-date-ribbon">Sep 2026</span>
                   <div class="certificate-hover">
-                    <ion-icon name="eye-outline"></ion-icon>
+                    <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
                   </div>
                 </figure>
                 <div class="certificate-content">
                   <h3 class="h3">Internship on Deep Learning</h3>
-                  <p class="cert-meta">Pantech Solutions | 15 September, 2026</p>
+                  <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> Pantech Solutions | 15 September, 2026</p>
                   <a href="#" class="cert-link">View Certificate</a>
                 </div>
               </div>
-              <div class="certificate-item" data-animate>
+              <div class="certificate-item" data-animate data-cert-name="Internship on Artificial Intelligence" data-cert-issuer="Pantech Solutions">
                 <figure class="certificate-img">
-                  <img src="./assets/images/Internship on Artificial Intelligence.png" alt="Internship on Artificial Intelligence" loading="lazy" width="280" height="200">
+                  <img src="./assets/images/Internship on Artificial Intelligence.png" alt="Internship on Artificial Intelligence certificate" loading="lazy" width="280" height="200" decoding="async">
+                  <span class="cert-date-ribbon">Aug 2026</span>
                   <div class="certificate-hover">
-                    <ion-icon name="eye-outline"></ion-icon>
+                    <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
                   </div>
                 </figure>
                 <div class="certificate-content">
                   <h3 class="h3">Internship on Artificial Intelligence</h3>
-                  <p class="cert-meta">Pantech Solutions | 5 August, 2026</p>
+                  <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> Pantech Solutions | 5 August, 2026</p>
                   <a href="#" class="cert-link">View Certificate</a>
                 </div>
               </div>
-              <div class="certificate-item" data-animate>
-                <figure class="certificate-img">
-                  <img src="./assets/images/Internship on Machine Learnig.png" alt="Internship on Machine Learnig" loading="lazy" width="280" height="200">
-                  <div class="certificate-hover">
-                    <ion-icon name="eye-outline"></ion-icon>
+            </div>
+          </div>
+
+          <div class="cert-section archived-section">
+            <button class="archive-toggle-btn" data-archive-toggle aria-expanded="false">
+              <span class="toggle-icon">
+                <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
+              </span>
+              <span class="toggle-text">Archived Certificates</span>
+              <span class="archive-count">(3 certificates)</span>
+            </button>
+            <div class="archived-content" data-archive-content>
+              <div class="certificate-grid archived-grid">
+                <div class="certificate-item" data-animate data-cert-name="Internship on Machine Learning" data-cert-issuer="Pantech Solutions">
+                  <figure class="certificate-img">
+                    <img src="./assets/images/Internship on Machine Learnig.png" alt="Internship on Machine Learning certificate" loading="lazy" width="280" height="200" decoding="async">
+                    <span class="cert-date-ribbon">Aug 2026</span>
+                    <div class="certificate-hover">
+                      <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
+                    </div>
+                  </figure>
+                  <div class="certificate-content">
+                    <h3 class="h3">Internship on Machine Learning</h3>
+                    <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> Pantech Solutions | 5 August, 2026</p>
+                    <a href="#" class="cert-link">View Certificate</a>
                   </div>
-                </figure>
-                <div class="certificate-content">
-                  <h3 class="h3">Internship on Machine Learnig</h3>
-                  <p class="cert-meta">Pantech Solutions | 5 August, 2026</p>
-                  <a href="#" class="cert-link">View Certificate</a>
                 </div>
-              </div>
-              <div class="certificate-item" data-animate>
-                <figure class="certificate-img">
-                  <img src="./assets/images/One Week AI and AI Tools Internship.jpg" alt="One Week AI and AI Tools Internship" loading="lazy" width="280" height="200">
-                  <div class="certificate-hover">
-                    <ion-icon name="eye-outline"></ion-icon>
+                <div class="certificate-item" data-animate data-cert-name="One Week AI and AI Tools Internship" data-cert-issuer="Top Engineers">
+                  <figure class="certificate-img">
+                    <img src="./assets/images/One Week AI and AI Tools Internship.jpg" alt="One Week AI and AI Tools Internship certificate" loading="lazy" width="280" height="200" decoding="async">
+                    <span class="cert-date-ribbon">Jun 2026</span>
+                    <div class="certificate-hover">
+                      <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
+                    </div>
+                  </figure>
+                  <div class="certificate-content">
+                    <h3 class="h3">One Week AI and AI Tools Internship</h3>
+                    <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> Top Engineers | 28 June, 2026</p>
+                    <a href="#" class="cert-link">View Certificate</a>
                   </div>
-                </figure>
-                <div class="certificate-content">
-                  <h3 class="h3">One Week AI and AI Tools Internship</h3>
-                  <p class="cert-meta">Top Engineers | 28 June, 2026</p>
-                  <a href="#" class="cert-link">View Certificate</a>
                 </div>
-              </div>
-              <div class="certificate-item" data-animate>
-                <figure class="certificate-img">
-                  <img src="./assets/images/Internship on Python Bootcamp.png" alt="Internship on Python Bootcamp" loading="lazy" width="280" height="200">
-                  <div class="certificate-hover">
-                    <ion-icon name="eye-outline"></ion-icon>
+                <div class="certificate-item" data-animate data-cert-name="Internship on Python Bootcamp" data-cert-issuer="Pantech Solutions">
+                  <figure class="certificate-img">
+                    <img src="./assets/images/Internship on Python Bootcamp.png" alt="Internship on Python Bootcamp certificate" loading="lazy" width="280" height="200" decoding="async">
+                    <span class="cert-date-ribbon">Jun 2026</span>
+                    <div class="certificate-hover">
+                      <ion-icon name="eye-outline" aria-hidden="true"></ion-icon>
+                    </div>
+                  </figure>
+                  <div class="certificate-content">
+                    <h3 class="h3">Internship on Python Bootcamp</h3>
+                    <p class="cert-meta"><span class="cert-verified" title="Verified"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon></span> Pantech Solutions | 25 June, 2026</p>
+                    <a href="#" class="cert-link">View Certificate</a>
                   </div>
-                </figure>
-                <div class="certificate-content">
-                  <h3 class="h3">Internship on Python Bootcamp</h3>
-                  <p class="cert-meta">Pantech Solutions | 25 June, 2026</p>
-                  <a href="#" class="cert-link">View Certificate</a>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
       </article>
     </div>
   </main>
-    <!-- WhatsApp Floating Button -->
+
+  <!-- WhatsApp Floating Button -->
   <a href="https://wa.me/919632054321?text=Hi%20Jagan%21%21" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-    <ion-icon name="logo-whatsapp"></ion-icon>
+    <ion-icon name="logo-whatsapp" aria-hidden="true"></ion-icon>
   </a>
 
   <script src="./assets/js/script.js"></script>
