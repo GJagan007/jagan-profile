@@ -4,31 +4,28 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jagan G - AI/ML Enthusiast & Full Stack Developer</title>
+  <title>Jagan G - Personal Portfolio</title>
 
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Jagan G — B.Tech CSE (AI/ML) student at SRM IST Tiruchirapalli. AI/ML enthusiast, full-stack developer, hackathon participant, and content creator. Explore my certifications, internships, and projects.">
+  <meta name="description" content="Jagan G — B.Tech CSE (AI/ML) student at SRM IST Tiruchirapalli. Full-stack developer, hackathon participant, and content creator. Explore my certifications, internships, and projects.">
   <meta name="keywords" content="Jagan G, AI ML, portfolio, SRM IST, full stack developer, machine learning, hackathon, certifications, Python developer">
   <meta name="author" content="Jagan G">
   <meta name="robots" content="index, follow">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Jagan G — AI/ML Enthusiast & Full Stack Developer">
+  <meta property="og:title" content="Jagan G - Personal Portfolio">
   <meta property="og:description" content="B.Tech CSE (AI/ML) student at SRM IST. Explore my certifications, internships, hackathons, and live projects.">
   <meta property="og:image" content="./assets/images/og-preview.png">
   <meta property="og:url" content="https://gjagan007.github.io/">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Jagan G — AI/ML Enthusiast">
+  <meta name="twitter:title" content="Jagan G - Personal Portfolio">
   <meta name="twitter:description" content="B.Tech CSE (AI/ML) student at SRM IST. Portfolio, certifications, and projects.">
 
   <link rel="shortcut icon" href="./assets/images/gj-logo.png" type="image/x-icon">
   <link rel="stylesheet" href="./assets/css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <!-- Preload critical assets -->
   <link rel="preload" as="image" href="./assets/images/gj-avatar.png">
@@ -45,16 +42,14 @@
         </figure>
         <div class="info-content">
           <h1 class="name" title="Jagan G">Jagan G</h1>
-          <p class="title">AI/ML ENTHUSIAST</p>
         </div>
         <button class="info_more-btn" data-sidebar-btn aria-label="Toggle contact information">
-          <span>Toggle Contact Information</span>
+          <span>Contact Info</span>
           <ion-icon name="chevron-down"></ion-icon>
         </button>
       </div>
 
       <div class="sidebar-info_more">
-        <div class="separator"></div>
         <ul class="contacts-list">
           <li class="contact-item">
             <div class="icon-box">
@@ -75,13 +70,27 @@
             </div>
           </li>
         </ul>
+
+        <div class="separator"></div>
+
+        <!-- LinkedIn / GitHub buttons -->
+        <div class="sidebar-connect">
+          <div class="sidebar-connect-actions">
+            <a href="https://linkedin.com/in/gjagan007/" target="_blank" rel="noopener noreferrer" class="cta-btn primary">
+              <ion-icon name="logo-linkedin" aria-hidden="true"></ion-icon> LinkedIn
+            </a>
+            <a href="https://github.com/gjagan007" target="_blank" rel="noopener noreferrer" class="cta-btn secondary">
+              <ion-icon name="logo-github" aria-hidden="true"></ion-icon> GitHub
+            </a>
+          </div>
+        </div>
       </div>
     </aside>
 
-    <!-- RIGHT SIDEBAR -->
+    <!-- RIGHT SIDEBAR — MY PROJECTS -->
     <aside class="right-sidebar" data-right-sidebar>
       <div class="right-sidebar-info">
-        <h2 class="h2 right-sidebar-title">Featured Projects</h2>
+        <h2 class="h2 right-sidebar-title">My Projects</h2>
 
         <div class="project-list">
           <!-- Project 1 -->
@@ -94,11 +103,11 @@
                 <ion-icon name="logo-github" aria-hidden="true"></ion-icon>
               </a>
             </div>
-            <p class="project-text">Real-time weather dashboard with location-based forecasts and a clean UI.</p>
-            <div class="project-tags">
-              <span class="project-tag">JavaScript</span>
-              <span class="project-tag">API</span>
-              <span class="project-tag">CSS</span>
+            <div class="project-footer">
+              <button class="project-readme-btn" data-readme-btn data-project="weathersphere" aria-label="Read README for WeatherSphere">
+                <ion-icon name="document-text-outline" aria-hidden="true"></ion-icon>
+                <span>README</span>
+              </button>
             </div>
           </div>
 
@@ -112,30 +121,30 @@
                 <ion-icon name="logo-github" aria-hidden="true"></ion-icon>
               </a>
             </div>
-            <p class="project-text">Computer vision model detecting marine debris from images to support ocean cleanup.</p>
-            <div class="project-tags">
-              <span class="project-tag">Python</span>
-              <span class="project-tag">TensorFlow</span>
-              <span class="project-tag">OpenCV</span>
+            <div class="project-footer">
+              <button class="project-readme-btn" data-readme-btn data-project="marinedetection" aria-label="Read README for AI Marine Detection">
+                <ion-icon name="document-text-outline" aria-hidden="true"></ion-icon>
+                <span>README</span>
+              </button>
             </div>
           </div>
 
           <!-- Project 3 -->
           <div class="project-item">
             <div class="project-header">
-              <span class="project-title-wrapper">
+              <a target="_blank" rel="noopener noreferrer">
                 <h3 class="h4 project-title">AI Identity Copyright Framework</h3>
-                <span class="project-badge under-development">Under Development</span>
-              </span>
+              </a>
               <a href="https://github.com/GJagan007/AI-Identity-Copyright-Framework" class="project-github-link" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="AI Identity Copyright Framework GitHub repository">
                 <ion-icon name="logo-github" aria-hidden="true"></ion-icon>
               </a>
             </div>
-            <p class="project-text">A research-driven framework for protecting digital identity in the age of generative AI.</p>
-            <div class="project-tags">
-              <span class="project-tag">Python</span>
-              <span class="project-tag">Research</span>
-              <span class="project-tag">AI Ethics</span>
+            <div class="project-footer">
+              <button class="project-readme-btn" data-readme-btn data-project="identityframework" aria-label="Read README for AI Identity Copyright Framework">
+                <ion-icon name="document-text-outline" aria-hidden="true"></ion-icon>
+                <span>README</span>
+              </button>
+              <span class="project-badge under-development">Under Development</span>
             </div>
           </div>
         </div>
@@ -147,24 +156,23 @@
       <nav class="navbar" aria-label="Main navigation">
         <ul class="navbar-list">
           <li class="navbar-item">
-            <button class="navbar-link active" data-nav-link aria-current="page">About</button>
+            <button class="navbar-link active" data-nav-link aria-current="page">About Me</button>
           </li>
           <li class="navbar-item">
             <button class="navbar-link" data-nav-link>Profile</button>
           </li>
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Certification</button>
+            <button class="navbar-link" data-nav-link>Certifications</button>
           </li>
         </ul>
       </nav>
 
       <!-- ABOUT -->
-      <article class="about active" data-page="about">
+      <article class="about active" data-page="about me">
         <header data-animate>
           <h2 class="h2 article-title">About me</h2>
         </header>
 
-        <!-- Stats Banner -->
         <section class="stats-banner" data-animate aria-label="Highlights">
           <div class="stat-item">
             <span class="stat-number" data-count="13">13</span>
@@ -186,36 +194,36 @@
 
         <section class="about-text" data-animate>
           <p>
-            I'm Jagan G, currently pursuing a <b><u>B.Tech in Computer Science and Engineering with a specialization in Artificial Intelligence and Machine Learning</u></b>. I'm passionate about using intelligent systems, data driven models, and full stack development to address real world challenges.
+            I'm Jagan G, currently pursuing a <strong>B.Tech in Computer Science and Engineering with a specialization in Artificial Intelligence and Machine Learning</strong>. I'm passionate about using intelligent systems, data driven models, and full stack development to address real world challenges.
           </p>
           <p>
-            As I begin my journey in the field of <b><u>AI</u></b>, I strive not only to grow as a developer but also as a thoughtful innovator committed to building purposeful solutions with curiosity, creativity, and impact.
+            As I begin my journey in the field of <strong>AI</strong>, I strive not only to grow as a developer but also as a thoughtful innovator committed to building purposeful solutions with curiosity, creativity, and impact.
           </p>
           <p>
-            I'm eager to learn, collaborate, and contribute meaningfully to the evolving landscape of <b><u>Artificial Intelligence</u></b>.
+            I'm eager to learn, collaborate, and contribute meaningfully to the evolving landscape of <strong>Artificial Intelligence</strong>.
           </p>
         </section>
 
         <section class="service" data-animate>
-          <h3 class="h3 service-title">What I'm Doing</h3>
+          <h3 class="h3 service-title">What I Do</h3>
           <ul class="service-list">
             <li class="service-item">
               <div class="service-icon-box">
-                <img src="./assets/images/icon-programming.svg" alt="Programming languages icon" loading="lazy" width="40" decoding="async">
+                <ion-icon name="hardware-chip-outline" aria-hidden="true"></ion-icon>
               </div>
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Programming Languages</h4>
+                <h4 class="h4 service-item-title">AI & Machine Learning</h4>
                 <p class="service-item-text">
-                  Experienced in diverse programming languages, specializing in full stack development and foundational AI/ML concepts.
+                  Building and training models — from classical ML to deep learning — to solve practical, real-world problems.
                 </p>
               </div>
             </li>
             <li class="service-item">
               <div class="service-icon-box">
-                <img src="./assets/images/icon-python.svg" alt="Python programming icon" loading="lazy" width="40" decoding="async">
+                <ion-icon name="logo-python" aria-hidden="true"></ion-icon>
               </div>
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Python Programming</h4>
+                <h4 class="h4 service-item-title">Python Development</h4>
                 <p class="service-item-text">
                   Using Python for scripting, automation, backend development, and AI/ML foundations.
                 </p>
@@ -223,41 +231,49 @@
             </li>
             <li class="service-item">
               <div class="service-icon-box">
-                <img src="./assets/images/icon-content.svg" alt="Content editing and digital tools icon" loading="lazy" width="40" decoding="async">
+                <ion-icon name="code-slash-outline" aria-hidden="true"></ion-icon>
               </div>
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Content Editing & Digital Tools</h4>
+                <h4 class="h4 service-item-title">Full Stack Web Development</h4>
                 <p class="service-item-text">
-                  Creating engaging content with CapCut and Canva through editing, transitions, and design.
+                  Creating responsive, accessible web experiences with HTML, CSS, JavaScript, and modern frameworks.
                 </p>
               </div>
             </li>
             <li class="service-item">
               <div class="service-icon-box">
-                <img src="./assets/images/icon-photo.svg" alt="Photography and videography icon" loading="lazy" width="40" decoding="async">
+                <ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon>
               </div>
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Photography & Videography</h4>
+                <h4 class="h4 service-item-title">Generative AI & Prompt Engineering</h4>
                 <p class="service-item-text">
-                  Capturing moments with precise framing, and telling stories through thoughtful sequencing and editing.
+                  Exploring LLMs, Gemini, and generative tools to build smarter, more interactive applications.
+                </p>
+              </div>
+            </li>
+            <li class="service-item">
+              <div class="service-icon-box">
+                <ion-icon name="bar-chart-outline" aria-hidden="true"></ion-icon>
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Data Analytics & Visualization</h4>
+                <p class="service-item-text">
+                  Turning raw data into clear insights using analytics pipelines, charts, and dashboards.
+                </p>
+              </div>
+            </li>
+            <li class="service-item">
+              <div class="service-icon-box">
+                <ion-icon name="color-wand-outline" aria-hidden="true"></ion-icon>
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Content Creation & Digital Media</h4>
+                <p class="service-item-text">
+                  Editing, designing, and telling stories with CapCut, Canva, photography, and videography.
                 </p>
               </div>
             </li>
           </ul>
-        </section>
-
-        <!-- Contact CTA -->
-        <section class="contact-cta" data-animate>
-          <h3 class="h3 contact-cta-title">Let's Connect</h3>
-          <p class="contact-cta-text">Open to collaborations, internships, and exciting AI/ML projects.</p>
-          <div class="contact-cta-actions">
-            <a href="https://linkedin.com/in/gjagan007/" target="_blank" rel="noopener noreferrer" class="cta-btn primary">
-              <ion-icon name="logo-linkedin" aria-hidden="true"></ion-icon> LinkedIn
-            </a>
-            <a href="https://github.com/gjagan007" target="_blank" rel="noopener noreferrer" class="cta-btn secondary">
-              <ion-icon name="logo-github" aria-hidden="true"></ion-icon> GitHub
-            </a>
-          </div>
         </section>
       </article>
 
@@ -299,20 +315,29 @@
         </section>
 
         <section class="skill" data-animate>
-          <h3 class="h3 skills-title">My skills</h3>
+          <h3 class="h3 skills-title">Skill Set</h3>
           <ul class="skills-list content-card">
             <li class="skills-item">
               <div class="title-wrapper">
-                <h5 class="h5">Programming Languages</h5>
-                <data value="60">60%</data>
+                <h5 class="h5">Python Programming</h5>
+                <data value="80">80%</data>
               </div>
               <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 60%;"></div>
+                <div class="skill-progress-fill" style="width: 80%;"></div>
               </div>
             </li>
             <li class="skills-item">
               <div class="title-wrapper">
-                <h5 class="h5">Python Programming</h5>
+                <h5 class="h5">AI & Machine Learning</h5>
+                <data value="75">75%</data>
+              </div>
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 75%;"></div>
+              </div>
+            </li>
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <h5 class="h5">Generative AI & Prompt Engineering</h5>
                 <data value="70">70%</data>
               </div>
               <div class="skill-progress-bg">
@@ -321,7 +346,7 @@
             </li>
             <li class="skills-item">
               <div class="title-wrapper">
-                <h5 class="h5">Content Editing & Digital Tools</h5>
+                <h5 class="h5">Deep Learning & Neural Networks</h5>
                 <data value="65">65%</data>
               </div>
               <div class="skill-progress-bg">
@@ -330,7 +355,34 @@
             </li>
             <li class="skills-item">
               <div class="title-wrapper">
-                <h5 class="h5">Photography & Videography</h5>
+                <h5 class="h5">Data Analytics & Visualization</h5>
+                <data value="65">65%</data>
+              </div>
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 65%;"></div>
+              </div>
+            </li>
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <h5 class="h5">MATLAB & Scientific Computing</h5>
+                <data value="70">70%</data>
+              </div>
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 70%;"></div>
+              </div>
+            </li>
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <h5 class="h5">Full Stack Web Development</h5>
+                <data value="65">65%</data>
+              </div>
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 65%;"></div>
+              </div>
+            </li>
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <h5 class="h5">Content Creation & Digital Media</h5>
                 <data value="75">75%</data>
               </div>
               <div class="skill-progress-bg">
@@ -341,31 +393,30 @@
         </section>
       </article>
 
-      <!-- CERTIFICATION -->
-      <article class="certification" data-page="certification">
+      <!-- CERTIFICATIONS -->
+      <article class="certifications" data-page="certifications">
         <header data-animate>
-          <h2 class="h2 article-title">Certification</h2>
+          <h2 class="h2 article-title">Certifications</h2>
         </header>
 
-        <!-- Search + Tabs -->
         <div class="cert-controls" data-animate>
-          <div class="certification-tabs" role="tablist" aria-label="Certification categories">
+          <div class="certification-tabs" role="tablist" aria-label="Achievement categories">
             <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-professional" data-tab-btn="professional">Professional</button>
             <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-hackathons" data-tab-btn="hackathons">Hackathons</button>
             <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-internships" data-tab-btn="internships">Internships</button>
           </div>
           <div class="cert-search-wrapper">
             <ion-icon name="search-outline" class="cert-search-icon" aria-hidden="true"></ion-icon>
-            <input type="search" class="cert-search" placeholder="Search certificates..." aria-label="Search certificates" data-cert-search>
+            <input type="search" class="cert-search" placeholder="Search Certifications..." aria-label="Search Certifications" data-cert-search>
           </div>
         </div>
 
-        <p class="cert-no-results" data-no-results hidden>No certificates match your search.</p>
+        <p class="cert-no-results" data-no-results hidden>No Certifications match your search.</p>
 
         <!-- Professional Certificates -->
         <div class="tab-content active" role="tabpanel" id="tab-professional" data-tab-content="professional">
           <div class="cert-section">
-            <h3 class="h3 cert-section-title">Recent Certificates</h3>
+            <h3 class="h3 cert-section-title">Latest Certifications</h3>
             <div class="certificate-grid recent-grid">
               <div class="certificate-item" data-animate data-cert-name="MATLAB Symbolic Math Onramp" data-cert-issuer="MATLAB">
                 <figure class="certificate-img">
@@ -433,7 +484,7 @@
               <span class="toggle-icon">
                 <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
               </span>
-              <span class="toggle-text">Archived Certificates</span>
+              <span class="toggle-text">Past Certifications</span>
               <span class="archive-count">(9 certificates)</span>
             </button>
             <div class="archived-content" data-archive-content>
@@ -572,7 +623,7 @@
         <!-- Hackathons Certificates -->
         <div class="tab-content" role="tabpanel" id="tab-hackathons" data-tab-content="hackathons">
           <div class="cert-section">
-            <h3 class="h3 cert-section-title">Recent Certificates</h3>
+            <h3 class="h3 cert-section-title">Latest Certifications</h3>
             <div class="certificate-grid recent-grid">
               <div class="certificate-item" data-animate data-cert-name="Tensor 26" data-cert-issuer="SRMIST Tiruchirapalli">
                 <figure class="certificate-img">
@@ -610,7 +661,7 @@
               <span class="toggle-icon">
                 <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
               </span>
-              <span class="toggle-text">Archived Certificates</span>
+              <span class="toggle-text">Past Certifications</span>
               <span class="archive-count">(1 certificate)</span>
             </button>
             <div class="archived-content" data-archive-content>
@@ -637,7 +688,7 @@
         <!-- Internships Certificates -->
         <div class="tab-content" role="tabpanel" id="tab-internships" data-tab-content="internships">
           <div class="cert-section">
-            <h3 class="h3 cert-section-title">Recent Certificates</h3>
+            <h3 class="h3 cert-section-title">Latest Certifications</h3>
             <div class="certificate-grid recent-grid">
               <div class="certificate-item" data-animate data-cert-name="Internship on Generative AI" data-cert-issuer="Pantech Solutions">
                 <figure class="certificate-img">
@@ -704,7 +755,7 @@
               <span class="toggle-icon">
                 <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
               </span>
-              <span class="toggle-text">Archived Certificates</span>
+              <span class="toggle-text">Past Certifications</span>
               <span class="archive-count">(3 certificates)</span>
             </button>
             <div class="archived-content" data-archive-content>

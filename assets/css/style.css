@@ -26,7 +26,10 @@
   --light-gray: hsl(0, 0%, 84%);
   --light-gray-70: hsla(0, 0%, 84%, 0.7);
 
-  --ff-poppins: 'Poppins', sans-serif;
+  /* System font stack — same as LinkedIn / Facebook, highly readable */
+  --ff-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ff-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
   --fs-1: 24px;
   --fs-2: 18px;
   --fs-3: 17px;
@@ -86,12 +89,15 @@ button {
 }
 
 html {
-  font-family: var(--ff-poppins);
+  font-family: var(--ff-primary);
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   background: var(--smoky-black);
+  font-family: var(--ff-primary);
 }
 
 /* Skip link */
@@ -169,6 +175,7 @@ article.active {
 .h2, .h3, .h4, .h5 {
   color: var(--white-2);
   text-transform: capitalize;
+  font-family: var(--ff-primary);
 }
 
 .h2 { font-size: var(--fs-1); }
@@ -244,7 +251,7 @@ main {
   transition: max-height var(--transition-2);
 }
 
-.sidebar.active { max-height: 420px; }
+.sidebar.active { max-height: 460px; }
 
 .sidebar-info {
   position: relative;
@@ -265,7 +272,7 @@ main {
   font-weight: var(--fw-500);
   letter-spacing: -0.25px;
   margin-bottom: 10px;
-  text-align: left;
+  text-align: center;
 }
 
 .info-content .title {
@@ -276,7 +283,8 @@ main {
   width: max-content;
   padding: 3px 12px;
   border-radius: 8px;
-  text-align: left;
+  text-align: center;
+  margin-inline: auto;
 }
 
 .info_more-btn {
@@ -356,8 +364,27 @@ main {
 
 ion-icon { pointer-events: none; }
 
+/* Sidebar — LinkedIn / GitHub buttons */
+.sidebar-connect {
+  margin-top: 18px;
+}
+
+.sidebar-connect-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-connect-actions .cta-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 9px 14px;
+  font-size: var(--fs-7);
+  border-radius: 9px;
+}
+
 /*-----------------------------------*\
-  #RIGHT SIDEBAR
+  #RIGHT SIDEBAR — MY PROJECTS
 \*-----------------------------------*/
 .right-sidebar {
   display: block;
@@ -388,7 +415,7 @@ ion-icon { pointer-events: none; }
 .project-list {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
 }
 
 .project-item {
@@ -492,6 +519,46 @@ ion-icon { pointer-events: none; }
 .project-github-link:hover { color: var(--electric-blue); }
 .project-github-link ion-icon { font-size: 22px; }
 
+/* Project footer row — README button + optional badge */
+.project-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+/* README button */
+.project-readme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-size: var(--fs-8);
+  font-weight: var(--fw-500);
+  color: var(--light-gray);
+  background: var(--onyx);
+  border: 1px solid var(--jet);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: color var(--transition-1), border-color var(--transition-1), background var(--transition-1);
+}
+
+.project-readme-btn ion-icon {
+  font-size: 14px;
+  color: var(--electric-blue);
+  display: inline-flex;
+}
+
+.project-readme-btn span { display: inline; }
+
+.project-readme-btn:hover {
+  color: var(--electric-blue);
+  border-color: var(--electric-blue);
+  background: hsla(210, 100%, 60%, 0.1);
+}
+
+/* Kept for backwards-compatibility if descriptions are added later */
 .project-text {
   color: var(--light-gray);
   font-size: var(--fs-7);
@@ -501,7 +568,6 @@ ion-icon { pointer-events: none; }
   text-align: left;
 }
 
-/* Project tech tags */
 .project-tags {
   display: flex;
   flex-wrap: wrap;
@@ -566,7 +632,6 @@ ion-icon { pointer-events: none; }
 \*-----------------------------------*/
 .about .article-title { margin-bottom: 15px; }
 
-/* Stats banner */
 .stats-banner {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -640,6 +705,7 @@ ion-icon { pointer-events: none; }
 }
 
 .about-text p { margin-bottom: 15px; }
+.about-text strong { color: var(--white-2); font-weight: var(--fw-600); }
 
 .service { margin-bottom: 35px; }
 .service-title {
@@ -672,7 +738,11 @@ ion-icon { pointer-events: none; }
 }
 
 .service-icon-box { margin-bottom: 10px; }
-.service-icon-box img { margin: 0; }
+.service-icon-box ion-icon {
+  font-size: 40px;
+  color: var(--electric-blue);
+  display: block;
+}
 .service-content-box { text-align: left; }
 .service-item-title {
   margin-bottom: 7px;
@@ -685,90 +755,6 @@ ion-icon { pointer-events: none; }
   font-weight: var(--fw-300);
   line-height: 1.6;
   text-align: left;
-}
-
-/* Contact CTA */
-.contact-cta {
-  position: relative;
-  text-align: center;
-  padding: 30px 20px;
-  margin-top: 30px;
-  border-radius: 16px;
-  background: var(--border-gradient-onyx);
-  box-shadow: var(--shadow-2);
-  z-index: 1;
-  overflow: hidden;
-}
-
-.contact-cta::before {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  background: var(--bg-gradient-jet);
-  border-radius: inherit;
-  z-index: -1;
-}
-
-.contact-cta::after {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 200px;
-  height: 200px;
-  background: radial-gradient(circle, hsla(210, 100%, 60%, 0.12) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.contact-cta-title {
-  margin-bottom: 8px;
-  text-align: center;
-}
-
-.contact-cta-text {
-  color: var(--light-gray);
-  font-size: var(--fs-6);
-  font-weight: var(--fw-300);
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-.contact-cta-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-}
-
-.cta-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 22px;
-  border-radius: 10px;
-  font-size: var(--fs-6);
-  font-weight: var(--fw-500);
-  transition: transform var(--transition-1), box-shadow var(--transition-1);
-}
-
-.cta-btn ion-icon { font-size: 17px; display: inline-flex; }
-
-.cta-btn.primary {
-  background: var(--blue-gold-gradient);
-  color: var(--smoky-black);
-  box-shadow: 0 4px 15px hsla(210, 100%, 60%, 0.3);
-}
-
-.cta-btn.secondary {
-  background: var(--onyx);
-  color: var(--white-2);
-  border: 1px solid var(--jet);
-}
-
-.cta-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-3);
 }
 
 /*-----------------------------------*\
@@ -859,6 +845,7 @@ ion-icon { pointer-events: none; }
   color: var(--light-gray);
   font-size: var(--fs-7);
   font-weight: var(--fw-300);
+  margin-left: auto;
 }
 
 .skill-progress-bg {
@@ -880,7 +867,7 @@ ion-icon { pointer-events: none; }
 .timeline-item[data-status="ongoing"]::after { background: var(--blue-gold-gradient); }
 
 /*-----------------------------------*\
-  #CERTIFICATION
+  #CERTIFICATIONS
 \*-----------------------------------*/
 .cert-controls {
   display: flex;
@@ -944,7 +931,7 @@ ion-icon { pointer-events: none; }
   background: var(--eerie-black-1);
   border: 1px solid var(--jet);
   color: var(--white-2);
-  font-family: inherit;
+  font-family: var(--ff-primary);
   font-size: var(--fs-6);
   transition: border-color var(--transition-1), box-shadow var(--transition-1);
 }
@@ -1171,11 +1158,11 @@ ion-icon { pointer-events: none; }
   align-items: center;
   gap: 5px;
   transition: color 0.3s ease;
+  text-decoration: none;
 }
 
 .cert-link:hover {
   color: var(--modern-gold);
-  text-decoration: underline;
 }
 
 @keyframes fadeIn {
@@ -1252,6 +1239,177 @@ ion-icon { pointer-events: none; }
 }
 
 .preview-close-btn ion-icon { font-size: 18px; }
+
+/*-----------------------------------*\
+  #README MODAL
+\*-----------------------------------*/
+.readme-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+  display: none;
+}
+
+.readme-overlay.active { display: block; }
+
+.readme-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1001;
+  width: min(92vw, 600px);
+  max-height: 82vh;
+  background: var(--eerie-black-2);
+  border: 2px solid var(--electric-blue);
+  border-radius: 14px;
+  box-shadow: var(--shadow-5);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.readme-modal.active {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+
+.readme-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--jet);
+  background: var(--eerie-black-1);
+}
+
+.readme-modal-title {
+  font-size: var(--fs-4);
+  color: var(--white-2);
+  font-weight: var(--fw-600);
+  margin: 0;
+  text-align: left;
+}
+
+.readme-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--onyx);
+  border: 1px solid var(--jet);
+  color: var(--electric-blue);
+  font-size: 20px;
+  cursor: pointer;
+  transition: background var(--transition-1), color var(--transition-1);
+  flex-shrink: 0;
+}
+
+.readme-modal-close:hover {
+  background: var(--electric-blue);
+  color: var(--smoky-black);
+}
+
+.readme-modal-close ion-icon { display: inline-flex; font-size: 20px; }
+
+.readme-modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  line-height: 1.7;
+  text-align: left;
+}
+
+.readme-modal-body p {
+  margin-bottom: 12px;
+  color: var(--light-gray);
+}
+
+.readme-modal-body h4 {
+  color: var(--white-2);
+  font-size: var(--fs-5);
+  font-weight: var(--fw-600);
+  margin: 18px 0 8px;
+  text-align: left;
+}
+
+.readme-modal-body h4:first-child { margin-top: 0; }
+
+.readme-modal-body ul {
+  margin-bottom: 12px;
+  padding-left: 20px;
+}
+
+.readme-modal-body li {
+  list-style: disc;
+  margin-bottom: 6px;
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  line-height: 1.6;
+}
+
+.readme-modal-body code {
+  background: var(--onyx);
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 0.88em;
+  color: var(--modern-gold);
+  font-family: var(--ff-mono);
+  border: 1px solid var(--jet);
+}
+
+.readme-modal-body strong {
+  color: var(--white-2);
+  font-weight: var(--fw-600);
+}
+
+.readme-modal-body a {
+  color: var(--electric-blue);
+  display: inline;
+}
+
+.readme-modal-body a:hover { color: var(--modern-gold); }
+
+/*-----------------------------------*\
+  #CTA BUTTONS (used in sidebar)
+\*-----------------------------------*/
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-size: var(--fs-6);
+  font-weight: var(--fw-500);
+  transition: transform var(--transition-1), box-shadow var(--transition-1);
+}
+
+.cta-btn ion-icon { font-size: 17px; display: inline-flex; }
+
+.cta-btn.primary {
+  background: var(--blue-gold-gradient);
+  color: var(--smoky-black);
+  box-shadow: 0 4px 15px hsla(210, 100%, 60%, 0.3);
+}
+
+.cta-btn.secondary {
+  background: var(--onyx);
+  color: var(--white-2);
+  border: 1px solid var(--jet);
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-3);
+}
 
 /*-----------------------------------*\
   #WHATSAPP FLOATING BUTTON
@@ -1404,6 +1562,18 @@ ion-icon { pointer-events: none; }
     width: calc(100% - 64px);
   }
 
+  .sidebar-connect-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .sidebar-connect-actions .cta-btn {
+    width: auto;
+    flex: 1;
+    min-width: 120px;
+    padding: 10px 18px;
+    font-size: var(--fs-7);
+  }
+
   .navbar { border-radius: 20px 20px 0 0; }
   .navbar-list { gap: 20px; }
   .navbar-link { --fs-8: 14px; }
@@ -1425,6 +1595,7 @@ ion-icon { pointer-events: none; }
     margin-bottom: 0;
     margin-top: 5px;
   }
+  .service-icon-box ion-icon { font-size: 44px; }
 
   .service-content-box { text-align: left; }
   .content-card { padding: 30px; padding-top: 25px; }
@@ -1540,6 +1711,9 @@ ion-icon { pointer-events: none; }
   .sidebar .separator:first-of-type { display: none; }
   .sidebar .contacts-list { margin-top: 20px; }
 
+  .sidebar-connect-actions { flex-direction: column; }
+  .sidebar-connect-actions .cta-btn { width: 100%; }
+
   .right-sidebar {
     display: block;
     position: sticky;
@@ -1568,12 +1742,12 @@ ion-icon { pointer-events: none; }
 
   .info-content .name {
     white-space: nowrap;
-    text-align: left;
+    text-align: center;
   }
 
   .info-content .title {
-    margin: 0;
-    text-align: left;
+    margin: 0 auto;
+    text-align: center;
   }
 
   .info_more-btn { display: none; }
@@ -1589,7 +1763,7 @@ ion-icon { pointer-events: none; }
 
   .right-sidebar-title { font-size: var(--fs-2); }
 
-  .project-item { padding: 20px; }
+  .project-item { padding: 18px; }
 }
 
 /* Mobile specific */
@@ -1611,4 +1785,9 @@ ion-icon { pointer-events: none; }
   }
 
   .cert-controls { flex-direction: column; }
+
+  .readme-modal {
+    width: 94vw;
+    max-height: 85vh;
+  }
 }

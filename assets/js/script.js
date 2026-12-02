@@ -5,6 +5,65 @@ document.addEventListener('DOMContentLoaded', function() {
   const setActive = (element, isActive) => element.classList.toggle('active', isActive);
 
   /*-----------------------------------*\
+    #README CONTENT
+    Add / edit projects here — the cards stay tiny,
+    all the detail lives in this object.
+  \*-----------------------------------*/
+  const README_CONTENT = {
+    weathersphere: {
+      title: 'WeatherSphere',
+      body: `
+        <p>A real-time weather dashboard that shows location-based forecasts with a clean, responsive interface.</p>
+
+        <h4>Features</h4>
+        <ul>
+          <li>Live weather data fetched from a public weather API</li>
+          <li>Auto-detects the user's location</li>
+          <li>Multi-day forecast view</li>
+          <li>Mobile-first, responsive layout</li>
+        </ul>
+
+        <h4>Tech Stack</h4>
+        <p><code>JavaScript</code> <code>Weather API</code> <code>HTML5</code> <code>CSS3</code></p>
+      `
+    },
+    marinedetection: {
+      title: 'AI Marine Detection',
+      body: `
+        <p>A computer vision model that detects marine debris in images to support ocean cleanup efforts.</p>
+
+        <h4>Features</h4>
+        <ul>
+          <li>CNN-based image classification and detection</li>
+          <li>Identifies multiple types of marine debris</li>
+          <li>Simple web interface for uploading images</li>
+          <li>Built as part of the Cognitive Knights hackathon team</li>
+        </ul>
+
+        <h4>Tech Stack</h4>
+        <p><code>Python</code> <code>TensorFlow</code> <code>OpenCV</code></p>
+      `
+    },
+    identityframework: {
+      title: 'AI Identity Copyright Framework',
+      body: `
+        <p>A research-driven framework aimed at protecting digital identity in the age of generative AI.</p>
+
+        <h4>Goals</h4>
+        <ul>
+          <li>Detect unauthorized identity replication by AI models</li>
+          <li>Provide attribution mechanisms for synthetic media</li>
+          <li>Document ethical guidelines for AI-generated identity use</li>
+          <li>Propose a practical licensing model for personal identity data</li>
+        </ul>
+
+        <h4>Tech Stack</h4>
+        <p><code>Python</code> <code>AI Ethics</code> <code>Research</code></p>
+      `
+    }
+  };
+
+  /*-----------------------------------*\
     #CERTIFICATE PREVIEW SYSTEM
   \*-----------------------------------*/
   const initCertificatePreview = () => {
@@ -78,6 +137,63 @@ document.addEventListener('DOMContentLoaded', function() {
   };
 
   /*-----------------------------------*\
+    #README MODAL SYSTEM
+  \*-----------------------------------*/
+  const initReadmeModal = () => {
+    const overlay = document.createElement('div');
+    overlay.className = 'readme-overlay';
+    document.body.appendChild(overlay);
+
+    const modal = document.createElement('div');
+    modal.className = 'readme-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.innerHTML = `
+      <div class="readme-modal-header">
+        <h3 class="readme-modal-title"></h3>
+        <button class="readme-modal-close" aria-label="Close README">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+      <div class="readme-modal-body"></div>
+    `;
+    document.body.appendChild(modal);
+
+    const titleEl = modal.querySelector('.readme-modal-title');
+    const bodyEl = modal.querySelector('.readme-modal-body');
+
+    const openReadme = (key) => {
+      const data = README_CONTENT[key];
+      if (!data) return;
+      titleEl.textContent = data.title + ' — README';
+      bodyEl.innerHTML = data.body;
+      modal.classList.add('active');
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeReadme = () => {
+      modal.classList.remove('active');
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    };
+
+    document.querySelectorAll('[data-readme-btn]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openReadme(btn.dataset.project);
+      });
+    });
+
+    overlay.addEventListener('click', closeReadme);
+    modal.querySelector('.readme-modal-close').addEventListener('click', closeReadme);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('active')) closeReadme();
+    });
+  };
+
+  /*-----------------------------------*\
     #SIDEBAR TOGGLE
   \*-----------------------------------*/
   const sidebar = document.querySelector("[data-sidebar]");
@@ -93,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const pages = document.querySelectorAll("[data-page]");
   navLinks.forEach(link => {
     link.addEventListener("click", function() {
-      const targetPage = this.textContent.toLowerCase();
+      const targetPage = this.textContent.trim().toLowerCase();
       pages.forEach(page => setActive(page, page.dataset.page === targetPage));
       navLinks.forEach(navLink => {
         setActive(navLink, navLink === this);
@@ -108,7 +224,7 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   /*-----------------------------------*\
-    #CERTIFICATION TABS (with ARIA)
+    #CERTIFICATION TABS
   \*-----------------------------------*/
   const tabBtns = document.querySelectorAll("[data-tab-btn]");
   const tabContents = document.querySelectorAll("[data-tab-content]");
@@ -124,7 +240,6 @@ document.addEventListener('DOMContentLoaded', function() {
       tabContents.forEach(content => {
         setActive(content, content.dataset.tabContent === tabId);
       });
-      // Re-apply search filter to current tab
       const searchInput = document.querySelector('[data-cert-search]');
       if (searchInput && searchInput.value.trim()) {
         filterCertificates(searchInput.value.trim());
@@ -133,7 +248,7 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   /*-----------------------------------*\
-    #ARCHIVE TOGGLE (supports multiple)
+    #ARCHIVE TOGGLE
   \*-----------------------------------*/
   const initArchiveToggle = () => {
     const archiveToggleBtns = document.querySelectorAll('[data-archive-toggle]');
@@ -161,7 +276,7 @@ document.addEventListener('DOMContentLoaded', function() {
   };
 
   /*-----------------------------------*\
-    #CERTIFICATE SEARCH / FILTER
+    #CREDENTIAL SEARCH / FILTER
   \*-----------------------------------*/
   const filterCertificates = (query) => {
     const q = query.toLowerCase();
@@ -174,7 +289,6 @@ document.addEventListener('DOMContentLoaded', function() {
       const match = name.includes(q) || issuer.includes(q);
       item.style.display = match ? '' : 'none';
 
-      // Auto-expand archive if a match is hidden inside it
       if (match) {
         const archivedContent = item.closest('[data-archive-content]');
         if (archivedContent && !archivedContent.classList.contains('expanded')) {
@@ -182,12 +296,10 @@ document.addEventListener('DOMContentLoaded', function() {
           archivedContent.classList.add('expanded');
           if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
         }
-        // Count only visible in active tab
         if (item.closest('.tab-content.active')) visibleInActiveTab++;
       }
     });
 
-    // Hide empty cert sections (recent/archived) if no children visible
     document.querySelectorAll('.cert-section').forEach(section => {
       const hasVisible = Array.from(section.querySelectorAll('.certificate-item'))
         .some(i => i.style.display !== 'none');
@@ -199,7 +311,6 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
 
-    // No results message
     const noResults = document.querySelector('[data-no-results]');
     if (noResults) {
       noResults.hidden = visibleInActiveTab > 0;
@@ -243,6 +354,7 @@ document.addEventListener('DOMContentLoaded', function() {
     #INIT ALL
   \*-----------------------------------*/
   initCertificatePreview();
+  initReadmeModal();
   initArchiveToggle();
   initScrollAnimations();
 });
